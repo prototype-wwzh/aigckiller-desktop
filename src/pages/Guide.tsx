@@ -1,7 +1,10 @@
+import { useState } from 'react';
+import { api } from '../lib/api';
 import { useApp } from '../lib/app-context';
 import { navigate } from '../lib/router';
 import { Icon, type IconName } from '../components/Icons';
-import { Button } from '../components/ui';
+import { Button, useToast } from '../components/ui';
+import { LegalModal } from '../components/LegalModal';
 
 const STEPS: { n: string; icon: IconName; title: string; desc: string }[] = [
   { n: '1', icon: 'plus', title: '新建任务', desc: '先选报告是哪个平台出的（知网或维普），再选怎么改。两个选项下面都有大白话说明，拿不准就看推荐。' },
@@ -37,7 +40,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: '用这个要花钱吗？',
-    a: '应用本身免费开源。产生的费用只有大模型接口费，由你注册的服务商按用量收取。影分身一次写 10 版，消耗约为单项的 10 倍，所以建议先单项、只对顽固段落用影分身。',
+    a: '软件本身对个人和团体内部使用免费（注意：这是专有免费许可，不是开源协议；禁止出售、收费分发和修改软件）。你另需承担的是大模型接口费与平台送检费。影分身一次写 10 版，模型消耗约为单项的 10 倍，所以建议先单项、只对顽固段落用影分身。',
   },
   {
     q: 'macOS 或 Linux 能用吗？',
@@ -64,6 +67,8 @@ const GLOSSARY: { term: string; plain: string }[] = [
 
 export function GuidePage() {
   const { openGuide } = useApp();
+  const toast = useToast();
+  const [legalOpen, setLegalOpen] = useState(false);
   return (
     <div className="page page-enter">
       <div className="page-head">
@@ -150,6 +155,32 @@ export function GuidePage() {
         </div>
       </section>
 
+      <section className="guide-page-section">
+        <h2 className="gp-h2">许可、版权与免责声明</h2>
+        <div className="card" style={{ padding: '18px 20px', display: 'grid', gap: 10, fontSize: 13, lineHeight: 1.65, color: 'var(--text-2)' }}>
+          <div><strong style={{ color: 'var(--text)' }}>著作权人：</strong>prototype-wwzh（© 2026，保留所有权利）。唯一官方仓库与下载渠道为 GitHub 上的 prototype-wwzh/aigckiller-desktop。</div>
+          <div><strong style={{ color: 'var(--text)' }}>免费范围：</strong>个人与团体（含公司、学校、科研单位）内部使用免费。本软件是「专有免费软件许可」，不是 OSI 开源协议。</div>
+          <div><strong style={{ color: 'var(--text)' }}>禁止红线：</strong>禁止出售、转售本软件，禁止收会员费/群费/提取码费/赞助解锁/安装费等变相收费；禁止修改代码或界面、改壳换皮、二次打包或去除版权署名。违反即自动终止授权。</div>
+          <div><strong style={{ color: 'var(--text)' }}>允许转发：</strong>官方原版压缩包可以原封不动地免费转发，但必须带上包内全部许可与版权文件、不增删任何文件，并注明官方来源。</div>
+          <div><strong style={{ color: 'var(--text)' }}>上游与商标说明：</strong>规则库与四个脚本来自上游 MIT 开源项目 FuChuanPro/AIGCkiller（已原样保留许可）。本软件与知网、维普、DeepSeek 等无任何官方合作或背书关系。</div>
+          <div><strong style={{ color: 'var(--text)' }}>免责与合规：</strong>本软件按现状免费提供，不保证任何平台的 AI 检测分数或通过率；请自行备份原稿、核对改写内容，并遵守学校或期刊的学术规范。在法律允许范围内作者不承担使用损失赔偿责任（法定不可免责情形除外）。</div>
+          <div className="row" style={{ marginTop: 4, flexWrap: 'wrap' }}>
+            <Button variant="secondary" size="sm" icon="fileText" onClick={() => setLegalOpen(true)}>
+              查看许可与版权全文
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              icon="download"
+              onClick={() => void api.app.openOfficial('releases').catch((e) => toast(e instanceof Error ? e.message : String(e), 'error'))}
+            >
+              官方 Releases 下载页
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
       <div className="gp-footer">
         <span>已经准备好了？</span>
         <Button variant="primary" icon="plus" onClick={() => navigate('/new')}>

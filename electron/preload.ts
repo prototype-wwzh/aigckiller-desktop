@@ -14,7 +14,12 @@ function on<T>(channel: string, cb: (payload: T) => void): () => void {
 }
 
 const api: DesktopApi = {
-  app: { info: () => invoke('app:info') },
+  app: {
+    info: () => invoke('app:info'),
+    legal: () => invoke('app:legal'),
+    openOfficial: (key) => invoke('app:openOfficial', key),
+    openLegalFolder: () => invoke('app:openLegalFolder'),
+  },
   settings: {
     get: () => invoke('settings:get'),
     set: (patch) => invoke('settings:set', patch),

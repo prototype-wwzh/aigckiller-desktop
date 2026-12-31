@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useApp } from '../lib/app-context';
 import { navigate, type Route } from '../lib/router';
 import { Icon, type IconName } from './Icons';
+import { LegalModal } from './LegalModal';
 
 interface NavDef {
   key: Route['name'];
@@ -20,6 +22,7 @@ const NAV: NavDef[] = [
 
 export function Sidebar({ route }: { route: Route }) {
   const { info, settings, python, tasks, openGuide } = useApp();
+  const [legalOpen, setLegalOpen] = useState(false);
 
   let pyText = '正在检测运行环境…';
   let pyTone = '';
@@ -69,8 +72,16 @@ export function Sidebar({ route }: { route: Route }) {
           <span className={`env-dot ${llmReady ? 'ok' : 'warn'}`} />
           <span className="truncate">{llmText}</span>
         </button>
-        <div className="sidebar-ver">版本 {info?.version ?? '—'} · 数据仅存本机</div>
+        <button
+          type="button"
+          className="sidebar-ver sidebar-ver-btn"
+          title="点击查看许可、版权与免责声明（个人与团体免费 · 禁售禁改）"
+          onClick={() => setLegalOpen(true)}
+        >
+          版本 {info?.version ?? '—'} · © prototype-wwzh
+        </button>
       </div>
+      <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
     </aside>
   );
 }

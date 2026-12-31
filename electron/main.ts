@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type {
   AppInfo,
+  LegalDocKey,
+  LegalDocs,
   LlmSettings,
   LlmTestResult,
   NewTaskInput,
@@ -112,6 +114,46 @@ function registerIpc(): void {
     isDev: !app.isPackaged,
     platform: process.platform,
   }));
+
+  const OFFICIAL_URLS: Record<string, string> = {
+    repo: 'https://github.com/prototype-wwzh/aigckiller-desktop',
+    releases: 'https://github.com/prototype-wwzh/aigckiller-desktop/releases',
+    issues: 'https://github.com/prototype-wwzh/aigckiller-desktop/issues',
+    upstream: 'https://github.com/FuChuanPro/AIGCkiller',
+    license: 'https://github.com/prototype-wwzh/aigckiller-desktop/blob/main/LICENSE',
+  };
+
+  handle('app:legal', (): LegalDocs => {
+    const map: Record<LegalDocKey, string> = {
+      license: 'LICENSE',
+      summary: 'legal/LICENSE-SUMMARY-ZH.txt',
+      copyright: 'legal/COPYRIGHT-AND-NOTICE.txt',
+      thirdParty: 'legal/THIRD-PARTY-NOTICES.txt',
+      readme: 'legal/READ-ME-FIRST.txt',
+      verify: 'legal/VERIFY-SIGNATURE.txt',
+    };
+    const out = {} as LegalDocs;
+    for (const k of Object.keys(map) as LegalDocKey[]) {
+      const p = path.join(ROOT, map[k]);
+      if (!fs.existsSync(p)) throw new Error(`缺少随软件附带的许可或声明文件：${map[k]}`);
+      out[k] = fs.readFileSync(p, 'utf8');
+    }
+    return out;
+  });
+
+  handle('app:openOfficial', async (_e, key: string): Promise<void> => {
+    // 严格白名单：只打开官方仓库、官方下载页与上游仓库，拒绝任意传入 URL
+    const url = OFFICIAL_URLS[String(key)];
+    if (!url) throw new Error('不允许打开该外部链接');
+    await shell.openExternal(url);
+  });
+
+  handle('app:openLegalFolder', async (): Promise<void> => {
+    const dir = path.join(ROOT, 'legal');
+    if (!fs.existsSync(dir)) throw new Error('未找到随软件附带的许可文件夹');
+    const err = await shell.openPath(dir);
+    if (err) throw new Error(err);
+  });
 
   handle('settings:get', () => store.getSettings());
   handle('settings:set', (patch: Partial<Settings>) => store.updateSettings(patch));

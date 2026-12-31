@@ -891,6 +891,31 @@
   gap: 8px;
   margin-top: 20px;
 }
+.legal-tabs {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+.legal-tabs .segmented {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+}
+.legal-pre {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  max-height: 50vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  user-select: text;
+}
 
 /* ───────────────────────── 轻提示 Toast ───────────────────────── */
 

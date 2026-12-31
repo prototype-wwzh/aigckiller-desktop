@@ -19,10 +19,14 @@ import plistlib
 import re
 import stat
 import struct
+import subprocess
 import sys
 import time
 import urllib.request
 import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from package_legal import expected_app_legal_files, expected_root_files
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "release")
@@ -206,7 +210,7 @@ def app_plist_bytes(data: bytes) -> bytes:
             "CFBundleShortVersionString": VERSION,
             "CFBundleVersion": VERSION,
             "LSApplicationCategoryType": "public.app-category.productivity",
-            "NSHumanReadableCopyright": "MIT License © 2026 AIGCkiller Desktop Contributors",
+            "NSHumanReadableCopyright": "Copyright (c) 2026 prototype-wwzh. All rights reserved.",
         }
     )
     # 未使用 asar，去掉默认应用完整性校验信息（否则启动时会校验 default_app.asar）
@@ -239,6 +243,8 @@ def project_files() -> list[tuple[str, bytes]]:
 
     add("package.json")
     add("LICENSE")
+    add("THIRD_PARTY_NOTICES.md")
+    walk("legal")
     walk("dist")
     add("dist-electron/main.cjs")
     add("dist-electron/preload.cjs")
@@ -312,6 +318,22 @@ def build(arch: str) -> str:
         cmd_zi.compress_type = zipfile.ZIP_DEFLATED
         zout.writestr(cmd_zi, OPEN_HELPER_BODY)
 
+        # 写入包根目录许可与版权说明（不覆盖 Electron 原生的 LICENSE / LICENSES.chromium.html）
+        for name, content in expected_root_files().items():
+            zi = zipfile.ZipInfo(name, date_time=now)
+            zi.external_attr = (0o100644 << 16)
+            zi.create_system = 3
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zout.writestr(zi, content)
+
+        # 同时在 .app/Contents/Resources/legal/ 内放一份，保证 app 包内部也自带完整许可文件
+        for name, content in expected_app_legal_files().items():
+            zi = zipfile.ZipInfo(f"{APP_DIR}/Contents/Resources/legal/{name}", date_time=now)
+            zi.external_attr = (0o100644 << 16)
+            zi.create_system = 3
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zout.writestr(zi, content)
+
         # 写入应用文件
         for rel, data in app_files:
             new_zi = zipfile.ZipInfo(f"{APP_DIR}/Contents/Resources/app/{rel}", date_time=now)
@@ -346,7 +368,15 @@ def verify(path: str) -> None:
             f"{APP_DIR}/Contents/Resources/app/dist-electron/mcp-server.cjs",
             f"{APP_DIR}/Contents/Resources/app/vendor/AIGCkiller/scripts/extract_report_red.py",
             f"{APP_DIR}/Contents/Resources/app/resources/icon.png",
+            f"{APP_DIR}/Contents/Resources/app/LICENSE",
+            f"{APP_DIR}/Contents/Resources/app/THIRD_PARTY_NOTICES.md",
+            "LICENSE",
+            "LICENSES.chromium.html",
         ]
+        for rn in expected_root_files():
+            required.append(rn)
+        for ln in expected_app_legal_files():
+            required.append(f"{APP_DIR}/Contents/Resources/legal/{ln}")
         missing = [r for r in required if r not in names]
         if missing:
             raise SystemExit(f"缺少必要文件：{missing}")
@@ -358,6 +388,22 @@ def verify(path: str) -> None:
         pl = plistlib.loads(z.read(f"{APP_DIR}/Contents/Info.plist"))
         assert pl["CFBundleExecutable"] == BUNDLE and pl["CFBundleIdentifier"] == BUNDLE_ID and pl["CFBundleShortVersionString"] == VERSION, pl
         assert "ElectronAsarIntegrity" not in pl
+        cr = str(pl.get("NSHumanReadableCopyright", ""))
+        assert "prototype-wwzh" in cr and "MIT" not in cr, f"主程序 Info.plist 版权字段异常：{cr}"
+        # 校验 Electron 自带许可文件未被覆盖，且本软件许可/声明文件与仓库源文件逐字节一致
+        electron_lic = z.read("LICENSE")
+        if b"Electron" not in electron_lic and b"Permission is hereby granted" not in electron_lic:
+            raise SystemExit("zip 根目录 LICENSE 被误改，Electron 原始 MIT 许可文件必须保留")
+        for rn, content in expected_root_files().items():
+            if z.read(rn) != content:
+                raise SystemExit(f"zip 根目录许可/声明文件内容不一致：{rn}")
+            if (z.getinfo(rn).external_attr >> 16) & 0o111:
+                raise SystemExit(f"许可说明文件不应带可执行权限：{rn}")
+        for ln, content in expected_app_legal_files().items():
+            if z.read(f"{APP_DIR}/Contents/Resources/legal/{ln}") != content:
+                raise SystemExit(f".app 内 legal 文件内容不一致：{ln}")
+        if z.read(f"{APP_DIR}/Contents/Resources/app/LICENSE") != read_repo_license_bytes():
+            raise SystemExit("resources/app/LICENSE 与根 LICENSE 不一致")
         for n in sorted(names):
             if not (n.startswith(f"{APP_DIR}/") and n.endswith(".app/Contents/Info.plist")):
                 continue
@@ -426,7 +472,12 @@ def verify(path: str) -> None:
     log(f"校验通过：{os.path.basename(path)}（Helper {len(helper_exes)} 个，符号链接 {len(links)} 个，Info.plist 与权限位正确；{checked} 个 Mach-O 与官方原版字节一致，其中 {signed_count} 个的 ad-hoc 代码页签名逐页核验完好）")
 
 
+def read_repo_license_bytes() -> bytes:
+    return open(os.path.join(ROOT, "LICENSE"), "rb").read()
+
+
 def main() -> None:
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build-legal.py")], check=True, cwd=ROOT)
     arches = [a for a in sys.argv[1:] if a in ("x64", "arm64")] or ["x64", "arm64"]
     for arch in arches:
         build(arch)

@@ -244,8 +244,17 @@ export interface LlmTestResult {
   models: string[];
 }
 
+export type LegalDocKey = 'summary' | 'license' | 'copyright' | 'thirdParty' | 'readme' | 'verify';
+export type LegalDocs = Record<LegalDocKey, string>;
+export type OfficialLinkKey = 'repo' | 'releases' | 'issues' | 'upstream' | 'license';
+
 export interface DesktopApi {
-  app: { info(): Promise<AppInfo> };
+  app: {
+    info(): Promise<AppInfo>;
+    legal(): Promise<LegalDocs>;
+    openOfficial(key: OfficialLinkKey): Promise<void>;
+    openLegalFolder(): Promise<void>;
+  };
   settings: { get(): Promise<Settings>; set(patch: Partial<Settings>): Promise<Settings> };
   python: {
     check(pythonPath?: string): Promise<PythonDetectResult>;

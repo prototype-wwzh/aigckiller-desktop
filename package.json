@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "description": "AIGCkiller 桌面版 —— 知网 / 维普 AIGC 检测标红段落改写与十保一收割工具",
   "main": "dist-electron/main.cjs",
-  "author": "AIGCkiller Desktop Contributors",
+  "author": "prototype-wwzh (https://github.com/prototype-wwzh)",
+  "homepage": "https://github.com/prototype-wwzh/aigckiller-desktop",
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {

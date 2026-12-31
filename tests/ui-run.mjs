@@ -238,6 +238,31 @@ try {
   await ev(`document.querySelector('.gp-faq summary').click(); true`);
   await sleep(250);
   check('常见问题可以展开', await ev(`!!document.querySelector('.gp-faq details[open]')`));
+  const guideLegalInfo = await ev(`({ hasSection: document.body.innerText.includes('许可、版权与免责声明'), noOldMitClaim: !document.body.innerText.includes('应用本身免费开源'), sidebarCopy: document.querySelector('.sidebar-ver-btn')?.textContent || '' })`);
+  check('使用指南含许可版权与免责章节、无旧「免费开源」误述且侧栏显示版权', guideLegalInfo.hasSection && guideLegalInfo.noOldMitClaim && guideLegalInfo.sidebarCopy.includes('prototype-wwzh'), JSON.stringify(guideLegalInfo));
+
+  await ev(`([...document.querySelectorAll('button')].find(b => b.textContent.trim() === '查看许可与版权全文')).click(); true`);
+  await waitFor(`!!document.querySelector('.legal-pre') && document.querySelector('.legal-pre').textContent.includes('AIGCkiller')`, 5000, 'legal modal');
+  const licTxt = await ev(`document.querySelector('.legal-pre').textContent`);
+  check('许可弹窗默认展示中文许可要点、禁售禁改与免责条款', licTxt.includes('禁止卖钱') && licTxt.includes('禁止变相收费') && licTxt.includes('禁止修改与二次封装') && licTxt.includes('免责') && licTxt.includes('AIGCkiller Desktop Free Use License 1.0'), `长度=${licTxt.length}`);
+  await ev(`([...document.querySelectorAll('.legal-tabs button')].find(b => b.textContent.includes('许可证全文'))).click(); true`);
+  await sleep(200);
+  const fullLicTxt = await ev(`document.querySelector('.legal-pre').textContent`);
+  check('许可弹窗可切换到完整中英双语许可证全文', fullLicTxt.includes('Required Notice: Copyright (c) 2026 prototype-wwzh') && fullLicTxt.includes('PART II: ENGLISH TEXT'), `长度=${fullLicTxt.length}`);
+  await ev(`([...document.querySelectorAll('.legal-tabs button')].find(b => b.textContent.includes('第三方许可'))).click(); true`);
+  await sleep(200);
+  const tpTxt = await ev(`document.querySelector('.legal-pre').textContent`);
+  check('第三方许可页完整附带 MIT、Apache、MPL 等原文', tpTxt.length > 15000 && tpTxt.includes('Copyright (c) 2026 FuChuanPro') && tpTxt.includes('Mozilla Public License') && tpTxt.includes('Apache License'), `长度=${tpTxt.length}`);
+  await layoutCheck('使用指南 · 许可全文弹窗');
+  await ev(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true`);
+  await waitFor(`!document.querySelector('.legal-pre')`, 3000, 'legal modal closed by Esc');
+  check('按 Esc 可正常关闭许可全文弹窗', true);
+
+  await ev(`document.querySelector('.sidebar-ver-btn').click(); true`);
+  await waitFor(`!!document.querySelector('.legal-pre')`, 3000, 'sidebar legal modal');
+  await ev(`([...document.querySelectorAll('.modal button')].find(b => b.textContent.trim() === '关闭')).click(); true`);
+  await waitFor(`!document.querySelector('.legal-pre')`, 3000, 'sidebar legal modal closed');
+  check('侧栏底部版权按钮可打开并关闭许可弹窗', true);
   await ev(`document.querySelector('.gp-compare').scrollIntoView({ block: 'start' }); true`);
   await sleep(250);
   await shot('12b-guide-compare');
@@ -267,6 +292,11 @@ try {
   await waitFor(`!!document.querySelector('.test-result')`, 15000, 'test result');
   const testTxt = await ev(`document.querySelector('.test-result')?.textContent || ''`);
   check('模型连接测试成功提示', /连接成功/.test(testTxt), testTxt);
+  const settingsAbout = await ev(`({ licenseLabel: document.body.innerText.includes('使用许可（非开源协议）'), licenseVal: document.body.innerText.includes('个人与团体内部免费 · 禁止出售与修改'), copy: document.body.innerText.includes('© 2026 prototype-wwzh'), noOld: !document.body.innerText.includes('开源许可') })`);
+  check('设置关于卡片展示专有免费许可与版权归属（不再显示 MIT）', settingsAbout.licenseLabel && settingsAbout.licenseVal && settingsAbout.copy && settingsAbout.noOld, JSON.stringify(settingsAbout));
+  const evilUrl = await ev(`window.api.app.openOfficial('https://evil.example.com').then(() => 'OPENED', e => e.message)`);
+  const localUrl = await ev(`window.api.app.openOfficial('file:///etc/passwd').then(() => 'OPENED', e => e.message)`);
+  check('官方外链 IPC 白名单拒绝任意网址与本地文件协议', evilUrl.includes('不允许打开该外部链接') && localUrl.includes('不允许打开该外部链接'), `${evilUrl} | ${localUrl}`);
 
   // Agent 接入卡片：默认关闭、术语气泡、开启后展示 MCP 配置并保持布局不溢出
   await ev(`document.querySelector('.api-agent-card').scrollIntoView({ block: 'start' }); true`);

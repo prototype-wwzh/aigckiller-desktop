@@ -1,8 +1,36 @@
 # AIGCkiller 桌面版
 
-基于开源项目 [FuChuanPro/AIGCkiller](https://github.com/FuChuanPro/AIGCkiller) 构建的跨平台桌面应用（Windows / macOS / Linux）。把「知网 / 维普 AIGC 检测报告解析 → 按平台分支规则深度改写 → 官方校验脚本逐块校验 → 写回原排版 Word → 十保一自动收割」整条流程收进一个本地桌面软件里，界面全中文，任务数据只保存在本机。
+基于开源项目 [FuChuanPro/AIGCkiller](https://github.com/FuChuanPro/AIGCkiller) 构建的跨平台桌面应用（Windows / macOS / Linux）。把「知网 / 维普 AIGC 检测报告解析 → 按平台分支规则深度改写 → 官方校验脚本逐块校验 → 写回原排版 Word → 十保一自动收割」整条流程收进一个本地桌面软件里，界面全中文。论文、报告和生成的 Word 保存在你本机；只有改写时，需要改写的段落会发送给你自行配置的模型服务商。
 
-> 本应用是上游项目的桌面封装：规则文档与四个 Python 脚本（解析、校验、写入、收割）原样内置于 `vendor/AIGCkiller/`，未改动上游逻辑。改写质量取决于你自行配置的大语言模型接口。
+> 本应用是上游项目的桌面封装：规则文档与四个 Python 脚本（解析、校验、写入、收割）原样内置于 `vendor/AIGCkiller/`，未改动上游逻辑（上游原件仍为 MIT License）。桌面版外壳与界面版权归 **prototype-wwzh** 所有，采用**专有免费许可**（个人与团体内部免费、禁售禁改，非 OSI 开源许可，详见下文「许可证与使用限制」）。改写质量取决于你自行配置的大语言模型接口。
+
+## 直接下载安装包（不懂代码也能用）
+
+前往官方 Releases 页面下载最新版压缩包（唯一官方地址，谨防第三方倒卖或改名冒充）：
+
+**https://github.com/prototype-wwzh/aigckiller-desktop/releases/latest**
+
+| 你的电脑 | 下载哪个文件 | 解压后怎么打开 |
+| --- | --- | --- |
+| Windows 10 / 11（64 位） | `AIGCkiller-win32-x64-v1.0.0.zip` | 完整解压到英文路径（如 `D:\AIGCkiller\`），双击 `AIGCkiller.exe` |
+| 苹果 Mac（M1/M2/M3/M4 等 M 系列芯片） | `AIGCkiller-darwin-arm64-v1.0.0.zip` | 解压后右键 `Open-AIGCkiller-first-time.command` 选「打开」，或右键 `AIGCkiller.app` 选「打开」 |
+| 苹果 Mac（老款 Intel 芯片） | `AIGCkiller-darwin-x64-v1.0.0.zip` | 同上（在「苹果图标 → 关于本机 → 芯片」查看是不是 Intel） |
+| Linux（64 位桌面） | `AIGCkiller-linux-x64-v1.0.0.tar.gz` | 解压后进入 `AIGCkiller-linux-x64` 目录运行 `./AIGCkiller` |
+
+**运行前必须准备的两样东西（安装包内不含 Python 本体）**：
+
+1. **Python 3（3.10+）**：到 [python.org](https://www.python.org/downloads/) 安装，Windows 安装第一屏务必勾选 **Add python.exe to PATH**。装好后打开软件「设置 → 运行环境」，缺包时点「一键安装依赖」。macOS / Linux 因系统保护（PEP 668），建议先建虚拟环境（`python3 -m venv ~/aigckiller-venv`），在设置里手动指定该环境的 `bin/python` 再一键安装。
+2. **一个大模型接口（OpenAI 兼容）**：在「设置 → 模型服务」填入服务商的 Base URL、API Key 与模型名，点「测试连接」。接口费由模型服务商收取；也可以填本地网关（需本机运行网关软件）。「设置 → Agent 接入」平时保持默认关闭即可；只有你主动想让外部 AI 助手操作本软件时才打开，不用时随时关闭最安全。
+
+**安装包里已经为你放好的文件**（解压后根目录就能看到，纯文本可直接双击用记事本打开）：
+- `READ-ME-FIRST.txt`：中文大白话上手说明（含选包、装 Python、四步用法、密钥与 Agent 安全提醒）；
+- `AIGCkiller-LICENSE.txt`：完整中英双语许可证全文（注意：根目录另一个名为 `LICENSE` 的文件属于 Electron 运行时自身的 MIT 许可，二者都已保留、互不覆盖）；
+- `LICENSE-SUMMARY-ZH.txt`：许可要点与免责声明中文通俗版；
+- `COPYRIGHT-AND-NOTICE.txt`：版权归属、Required Notice、官方渠道、反假冒与商标不关联声明；
+- `THIRD-PARTY-NOTICES.txt`：上游 MIT 及 Electron、React、marked、DOMPurify 等第三方许可证完整原文；
+- `VERIFY-SIGNATURE.txt` 与 `AIGCkiller-release-key.asc`：SHA-256 与 GPG 签名核验教程及公钥。
+
+**如何确认下载的包没被改过**：下载同一 Release 页上的 `SHA256SUMS.txt`、`SHA256SUMS.txt.asc` 与 `AIGCkiller-release-key.asc`，按包内 `VERIFY-SIGNATURE.txt` 执行 `gpg --verify` 和 `sha256sum -c`；或在 Windows PowerShell 运行 `Get-FileHash <压缩包> -Algorithm SHA256` 与 Release 说明中的哈希比对。发布公钥指纹：`854E7D39207F8FC2CB0F4FC7B8DBC1BA91E4CFC3`。
 
 ![首页](docs/screenshots/01-home-light.png)
 
@@ -257,7 +285,7 @@ npm run test:backend
 npm run test:api
 
 # 如需测试打包后的安装版 API/MCP（传安装版 exe 路径）：
-ACG_TEST_EXE="D:\AIGCkiller-Desktop\release\AIGCkiller-win32-x64\AIGCkiller.exe" npm run test:api
+ACG_TEST_EXE="<解压目录>/AIGCkiller-win32-x64/AIGCkiller.exe" npm run test:api
 ```
 
 若 `tests/fixtures/` 下缺少合成测试夹具，先执行一次 `python tests/make_fixtures.py` 生成。
@@ -266,7 +294,7 @@ ACG_TEST_EXE="D:\AIGCkiller-Desktop\release\AIGCkiller-win32-x64\AIGCkiller.exe"
 
 `test:api`（37 项）覆盖：默认关闭不监听、界面点击开关启动本地接口、无令牌/错令牌 401、伪造 Host 403（防 DNS 重绑定）、跨域预检拦截、非 JSON 请求 415、密钥脱敏、设置白名单与外部禁改 `apiEnabled`、令牌轮换后旧令牌失效且连接文件同步、HTTP 全流程改写与写回、界面 IPC 同步看到同一任务（单一执行体）、SSE 事件推送、未知工具 404、独立 MCP stdio 子进程握手与全流程、开关关闭/重开后的中文提示与免重启重连、stdout 零非协议行、官方 `@modelcontextprotocol/sdk` 客户端交叉验证握手与工具调用、测试后项目根 `package.json` 零依赖污染、退出后端口关闭且连接文件删除。（官方 SDK 仅首次测试时自动安装在 `tests/.tmp/mcp-sdk-isolated` 独立目录，带独立 `package.json` 与 `--prefix` 隔离，不写入项目依赖。）
 
-界面自动化（46 项）：先以 `--remote-debugging-port=9222` 启动应用，再运行 `npm run test:ui`（脚本会连接运行中的 Mock 模型服务，先确认 8799 端口已启动）。脚本通过 CDP 驱动真实窗口，覆盖首次启动新手指引翻页、首页、新建任务两步、解析/改写/写入/收割、任务记录、使用指南（含常见问题展开、重看指引）、规则库、设置（测试连接、术语注解气泡、Agent 接入卡片默认关闭与术语气泡与开启后布局检查）、深色主题、删除确认、最小窗口 1000×680 下的横向溢出与文本裁切检查。巡检截图输出到 `tests/.tmp/ui/shots/`，不会改动 `docs/screenshots/` 中的说明截图。
+界面自动化（55 项）：先以 `--remote-debugging-port=9222` 启动应用，再运行 `npm run test:ui`（脚本会连接运行中的 Mock 模型服务，先确认 8799 端口已启动）。脚本通过 CDP 驱动真实窗口，覆盖首次启动新手指引翻页、首页、新建任务两步、解析/改写/写入/收割、任务记录、使用指南（含常见问题展开、重看指引、许可版权与免责章节、许可全文弹窗标签切换与 Esc 关闭、侧栏版权按钮）、规则库、设置（测试连接、术语注解气泡、Agent 接入卡片、专有许可与版权署名展示、官方外链白名单拒绝任意 URL）、深色主题、删除确认、最小窗口 1000×680 下的横向溢出与文本裁切检查。巡检截图输出到 `tests/.tmp/ui/shots/`，不会改动 `docs/screenshots/` 中的说明截图。
 
 依赖漏洞检查请使用 npm 官方源（国内镜像源不支持安全审计接口）：
 
@@ -288,30 +316,39 @@ npm run package          # 一次打包全部平台（也可用 package:win / pa
 
 说明：本仓库的 macOS / Linux 产物是在 Windows 上交叉打包的，已通过 zip 结构、Info.plist、符号链接、权限位以及 Mach-O 二进制与官方运行时逐字节一致性和 ad-hoc 代码页签名校验（macOS zip 内另附带一键去隔离启动脚本 `Open-AIGCkiller-first-time.command`），但未在真实 macOS / Linux 设备上启动验证；macOS 包未做 Developer ID 付费签名与苹果公证。压缩包生成完毕后会自动调用 `scripts/sign-release.py` 生成 GPG 分离签名与 `SHA256SUMS.txt` 并完成自检（如需只打包不重签，可手动执行 `node scripts/package.mjs` 后再单独运行签名脚本）。
 
-## 许可证与使用限制（非 OSI 开源协议，源码可见免费使用）
+## 许可证与使用限制（专有免费许可，非 OSI 开源协议）
 
-**一句话说明**：本软件采用 **PolyForm Shield 1.0.0** 许可证（完整法律文本见根目录 `LICENSE`）。它不是 OSI 认定的「开源（Open Source）」协议，而是「源码可见、免费使用、保护作者不被转售与竞品竞争」的许可证。
+**一句话说明**：本软件桌面版自研代码采用 **AIGCkiller Desktop Free Use License 1.0**（完整中英双语法律文本见根目录 `LICENSE`，中文文本优先）。这是「源码可见的专有免费软件许可」，**不是 OSI 认定的开源（Open Source）许可证**：个人与团体内部免费使用，但**禁止销售、变相收费与修改软件**。
 
-你可以做的（个人与公司、学校、团队等任何团体均适用）：
+你可以做的：
 
-- **免费使用**：个人和各类团体均可免费下载、安装和使用本软件，不要求付费（团体内部办公使用亦允许，只要不违反下方的禁止竞品条款）。
-- **修改与二次开发自用**：可以修改代码、做定制化或基于本软件制作新版本自用；也可在许可范围内分发修改版。
-- **原样免费转发**：可以把**原封未动**的安装包或源码免费发给别人，只要同时附上 `LICENSE` 许可文本（或链接 `https://polyformproject.org/licenses/shield/1.0.0`）以及文件中的版权声明行（`Required Notice`）。
+- **个人与团体免费内部使用**：个人用户以及公司、学校、科研机构、工作室等团体均可免费下载、安装并在内部运行**原版**软件，无需支付软件许可费。
+- **原样免费转发**：可以把从官方 Releases 下载的、**未经任何修改**的安装包或源码压缩包免费转发给别人，前提是：
+  1. 不收取任何直接、间接或变相费用；
+  2. 完整附带 `LICENSE`（或 `AIGCkiller-LICENSE.txt`）、包含全部 `Required Notice:` 行的版权声明文件以及 `THIRD-PARTY-NOTICES` 文件；
+  3. 标明官方发布地址 `https://github.com/prototype-wwzh/aigckiller-desktop/releases`，不冒充官方、不暗示官方背书；
+  4. 不增删、不替换压缩包内任何文件。
 
-你不可以做的（核心限制）：
+你不可以做的（未经著作权人 prototype-wwzh 事先书面明确授权）：
 
-- **禁止售卖 / 收费分发本软件**：不得将本软件（或基于本软件修改的版本）作为商品出售、转售、捆绑销售或收取下载/授权费用。
-- **禁止用于竞争产品（含免费竞品）**：不得提供或分发与本软件构成竞争关系的产品或服务，也不得用本软件（或其修改版）提供与本软件竞争的功能——**即使该竞品免费向用户提供也不行**（PolyForm Shield 原文明确禁止以免费形式提供竞品）。
-- **禁止去掉署名与许可声明**：分发副本或修改版时，必须附带本许可证条款或网址，并保留以 `Required Notice:` 开头的版权声明行，不得移除。
-- 违反上述条款且未在收到书面通知后 32 天内改正的，许可证授权终止（详见 `LICENSE` 原文 Violations 与 No Liability 章节）。软件按「现状」提供，作者不承担因使用本软件产生的数据、检测分值或其它损失责任。
+- **禁止销售、出售与转售**：不得以任何形式售卖本软件（含原版、安装包、源码或其任何部分），也不得打着「正版」「官方授权」「渠道版」等旗号收费分发。
+- **禁止一切变相收费**：禁止设置下载费、云盘提取码费、会员费、VIP 费、群费或付费入群门槛、赞助/打赏解锁下载、付费课程或资料捆绑附送、装机预装收费、「远程安装费 / 技术服务费 / 辛苦费」等名义收费；禁止将本软件作为吸引付费购买的赠品或引流噱头。
+- **禁止对外收费托管同类服务**：禁止将本软件部署为面向外部用户提供同类改写功能的在线服务（SaaS / 网页版 / API 服务）并直接或间接收费（团体内部局域网仅供本单位员工自用、不对外收费的除外）。
+- **禁止修改与二次封装**：禁止修改源码、编译后代码、界面文字与布局、图标、配置、提示词编排逻辑或许可证文件；禁止反编译/逆向（法律强制不可排除的最低限度除外）；禁止改壳、换皮、二次打包、补丁或破解；禁止把专有代码、界面设计或编排逻辑抽取另做软件发布（免费发布也禁止）。
+- **禁止去除版权与许可声明**：不得删除、遮挡、篡改软件或文件内的版权信息、`Required Notice:` 行、许可声明、官方渠道声明或第三方许可声明。
+- **违约后果**：一旦违反上述条款，全部许可授权**立即自动终止**（无需另行通知，不设整改宽限期）；违规者须立即停止使用、删除全部副本与网盘分享、下架所有发布或售卖链接，并依法赔偿损失及合理维权开支（律师费、公证费、诉讼费等）。
+- **免责与责任限制**：软件按「现状」（AS IS）提供，不保证降低 AI 检测率或任何通过率，不保证改写完全符合原意。在法律允许的最大范围内，著作权人不承担论文被拒、学位/答辩受影响、账号封禁、数据丢失、接口扣费等直接或间接损害赔偿责任，累计赔偿责任上限为你向作者实际支付的软件许可费（免费获取即为人民币 0 元）。依法不得预先排除或限制的责任（如适用法律规定对故意或重大过失造成人身/财产损害不得免责的情形）不受此限。
+- **学术规范与商标边界**：使用者须自行遵守学校、期刊、用人单位与检测平台的学术诚信和工具使用规定。本软件与知网、维普、DeepSeek、OpenAI 等机构无任何官方隶属或合作背书关系。
 
-如需超出上述条款的商业授权（例如获得转售授权），请通过本 GitHub 仓库的 **Issues** 与作者联系。
+如需商业授权（例如获得书面的收费分发或二次开发许可），请通过官方仓库的 **Issues**（https://github.com/prototype-wwzh/aigckiller-desktop/issues ）与著作权人联系。未收到官方渠道明确文字授权即视为未授权。
+
+> 历史许可说明：本仓库最早期的初始源码提交（`8d1c0afe`）曾短暂以 PolyForm Shield 1.0.0 发布；该历史提交快照按其当时公开文本处理。**自 v1.0.0 正式发行版与后续提交起，桌面版自研部分统一以当前 `LICENSE`（AIGCkiller Desktop Free Use License 1.0）为准**，官方 Releases 中的所有安装包均只附带并适用本专有免费许可。
 
 ### 上游代码与第三方组件许可
 
 - 上游规则文档与四段 Python 脚本来自 [FuChuanPro/AIGCkiller](https://github.com/FuChuanPro/AIGCkiller)（提交 `836cdc0`，**MIT License**），作为原样副本位于 `vendor/AIGCkiller/`（详见 `vendor/UPSTREAM.md`）。上游文件的 `vendor/AIGCkiller/LICENSE` 与版权 `Copyright (c) 2026 FuChuanPro` 已完整保留，上游文件本身仍按上游 MIT 许可授权（本仓库许可证不改变上游原件的许可属性）。
-- Electron、Chromium、前端依赖以及运行时由用户自装的 Python 依赖包各自遵循其原始开源许可，详见 `THIRD_PARTY_NOTICES.md`。
+- Electron、Chromium、React、前端依赖以及运行时由用户自装的 Python 依赖包各自遵循其原始许可（注意 PyMuPDF 为 AGPL-3.0 或商业双许可），详见 `THIRD_PARTY_NOTICES.md` 与安装包内附带完整原文的 `THIRD-PARTY-NOTICES.txt`。
 
 ## 合规声明
 
-本工具用于通过深度句法重构、段落去模板化与自然书面表达提升论文写作质量，不篡改专业术语、研究数据与参考文献，不提供伪造第三方检测报告或修改文件时间戳的功能，也不对任何第三方检测平台的分值或通过率作承诺。提交定稿前请通读改动段落，核对数据、引文、术语与段落衔接。
+本工具用于通过深度句法重构、段落去模板化与自然书面表达提升论文写作质量，不篡改专业术语、研究数据与参考文献，不提供伪造第三方检测报告或修改文件时间戳的功能，也不对任何第三方检测平台的分值或通过率作承诺。提交定稿前请通读改动段落，核对数据、引文、术语与段落衔接，并自行确认使用方式符合所在学校、期刊或用人单位的学术规范与披露要求。

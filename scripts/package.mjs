@@ -28,7 +28,7 @@ const TARGETS = [
 const only = process.argv.slice(2);
 const want = (platform) => only.length === 0 || only.includes(platform);
 
-const keep = ['/dist', '/dist-electron', '/vendor', '/resources', '/package.json', '/LICENSE'];
+const keep = ['/dist', '/dist-electron', '/vendor', '/resources', '/package.json', '/LICENSE', '/THIRD_PARTY_NOTICES.md', '/legal'];
 const ignore = (p) => {
   const rel = '/' + p.replace(/\\/g, '/').replace(/^\/+/, '');
   if (rel === '/') return false;
@@ -40,8 +40,17 @@ const ignore = (p) => {
   return true;
 };
 
+const APP_COPYRIGHT = 'Copyright (c) 2026 prototype-wwzh. All rights reserved.';
+const pyBin = process.env.ACG_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+
+// 打包前刷新第三方许可证原文汇总文件（写入 legal/THIRD-PARTY-NOTICES.txt）
+{
+  const r = spawnSync(pyBin, [path.join(root, 'scripts', 'build-legal.py')], { stdio: 'inherit', cwd: root });
+  if (r.status !== 0) throw new Error('生成 THIRD-PARTY-NOTICES.txt 失败');
+}
+
 const winMeta = {
-  CompanyName: 'AIGCkiller Desktop Contributors',
+  CompanyName: 'prototype-wwzh',
   FileDescription: 'AIGCkiller 桌面版',
   ProductName: 'AIGCkiller',
   InternalName: 'AIGCkiller',
@@ -66,6 +75,7 @@ for (const t of TARGETS) {
     name: 'AIGCkiller',
     executableName: 'AIGCkiller',
     appVersion: pkg.version,
+    appCopyright: APP_COPYRIGHT,
     platform: t.platform,
     arch: t.arch,
     icon: fs.existsSync(icon) ? icon : undefined,
@@ -80,6 +90,11 @@ for (const t of TARGETS) {
   if (!appPaths.length) {
     console.warn(`[package] 打包器跳过了 ${t.platform}-${t.arch}`);
     continue;
+  }
+  // 把许可证、版权声明、用户必读与第三方声明写入包根目录并立即自检
+  for (const arg of ['--write-dir', '--check-dir']) {
+    const lr = spawnSync(pyBin, [path.join(root, 'scripts', 'package_legal.py'), arg, appPaths[0]], { stdio: 'inherit', cwd: root });
+    if (lr.status !== 0) throw new Error(`写入/核验包根许可文件失败：${appPaths[0]}`);
   }
   built.push({ ...t, folder: path.basename(appPaths[0]) });
   console.log(`[package] 完成：${appPaths.join(', ')}`);
@@ -99,7 +114,7 @@ if (darwinTargets.length) {
 // - Windows / macOS：用 Windows 自带 bsdtar（或系统 tar）按扩展名自动选 zip，保留 macOS 可执行权限
 // - Linux：Windows 上直接压缩会丢失 Unix 权限位，改由 scripts/package-linux-tar.py 写入 0755 / 4755 / 0644 后打成 tar.gz
 const bsdtar = process.platform === 'win32' ? 'C:////Windows////System32////tar.exe' : 'tar';
-const py = process.env.ACG_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+const py = pyBin;
 for (const b of built) {
   let archive;
   if (b.platform === 'linux') {

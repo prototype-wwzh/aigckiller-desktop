@@ -1,0 +1,64 @@
+AIGCkiller 官方安装包完整性核验说明（防篡改、防假冒）
+======================================================
+
+官方唯一发布页：https://github.com/prototype-wwzh/aigckiller-desktop/releases
+发布者 GPG 密钥指纹（Ed25519）：854E7D39207F8FC2CB0F4FC7B8DBC1BA91E4CFC3
+发布公钥文件：AIGCkiller-release-key.asc（包内附带，也可在 GitHub Release 资产或仓库 legal/ 目录下载）
+
+为什么要核验？
+第三方网站、群聊或网盘转发的压缩包可能被替换、植入木马或改壳。官方发布的每个压缩包都附带同名的 .asc 数字签名文件，并且官方 Release 页还提供统一的哈希清单 SHA256SUMS.txt 及其签名 SHA256SUMS.txt.asc。只要哈希值和签名对得上，就能证明你手里的包和官方上传时的字节完全相同。
+
+----------------------------------------------------------------------
+方法一：Linux / macOS（或装有 GnuPG 的环境，推荐）
+----------------------------------------------------------------------
+假设你已下载以下文件到同一个文件夹：
+  AIGCkiller-release-key.asc
+  SHA256SUMS.txt
+  SHA256SUMS.txt.asc
+  以及你要安装的那个压缩包（例如 AIGCkiller-linux-x64-v1.0.0.tar.gz）和它的 .asc 文件。
+
+1. 导入官方公钥（如果它已在你电脑的 GPG 里，导入命令会自动跳过重复项）：
+   gpg --import AIGCkiller-release-key.asc
+
+2. 核对公钥指纹必须一字不差（防别人替换公钥文件）：
+   gpg --fingerprint --with-subkey-fingerprints AIGCkiller-release-key.asc
+   或查看密钥列表：
+   gpg --list-keys --with-subkey-fingerprints
+   核对显示的指纹是否为：854E7D39207F8FC2CB0F4FC7B8DBC1BA91E4CFC3
+
+3. 验证哈希清单本身的签名：
+   gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+   看到「Good signature」（签名有效）即表示清单真实来自持有私钥的发布者。
+
+4. 批量核对所有已下载压缩包的 SHA-256 哈希（在存放这些文件的目录执行）：
+   sha256sum -c SHA256SUMS.txt
+   你下载的那一行末尾显示 OK 即通过。
+
+5. 也可以直接单独验证某一个压缩包的签名：
+   gpg --verify AIGCkiller-linux-x64-v1.0.0.tar.gz.asc AIGCkiller-linux-x64-v1.0.0.tar.gz
+   （Windows / macOS 压缩包把文件名换成对应的 .zip 即可。）
+
+关于提示「WARNING: This key is not certified with a trusted signature!」的说明：
+   这是 GnuPG 对个人自签发布密钥的正常提示（意思是你的电脑还没给其他用户为该密钥做过信任背书），只要第 2 步核对的指纹与官方发布页公布的指纹完全一致、且显示「Good signature」，签名在密码学上就是有效的。
+
+----------------------------------------------------------------------
+方法二：Windows（不装 GPG 时至少核对 SHA-256）
+----------------------------------------------------------------------
+1. 打开 PowerShell（开始菜单右键 → 终端 / Windows PowerShell），进入解压前压缩包所在文件夹，例如：
+   cd $HOME\Downloads
+
+2. 计算某个压缩包的 SHA-256 值：
+   Get-FileHash .\AIGCkiller-win32-x64-v1.0.0.zip -Algorithm SHA256
+   或用系统自带命令：
+   certutil -hashfile AIGCkiller-win32-x64-v1.0.0.zip SHA256
+
+3. 与官方 GitHub Release 页面正文里公布的 SHA-256 值（或 SHA256SUMS.txt 中的对应行）逐位比对（不区分大小写）。完全一致才说明文件未被改动。
+
+----------------------------------------------------------------------
+附：关于 macOS 应用内二进制与签名的事实说明（不夸大）
+----------------------------------------------------------------------
+1. 本项目的 macOS 安装包是在非 macOS 环境下交叉打包的，没有购买 Apple Developer Program（99 美元/年）证书，因此没有 Developer ID 签名和苹果公证（Notarization）。首次打开请按 READ-ME-FIRST.txt 中的说明操作（右键 Open-AIGCkiller-first-time.command 选「打开」，或右键 AIGCkiller.app 选「打开」）。
+2. 包内核心 Mach-O 二进制（主程序、各 Helper、Electron Framework）保持官方运行时原字节不变，打包时已做逐字节 SHA-256 比对与 ad-hoc 代码页哈希逐页核验（arm64）。但这些二进制内部签名只覆盖二进制自身代码页、不绑定外层目录与 Info.plist，不能替代苹果官方证书公证。
+3. 因此，对 macOS 压缩包整体而言，核验它「有没有被第三方改动过」最可靠的方式是：核对整个 .zip 文件的 SHA-256 值和 GPG .asc 签名（见方法一的第 3～5 步）。
+
+发布者版权与许可声明见 COPYRIGHT-AND-NOTICE.txt 与 AIGCkiller-LICENSE.txt。

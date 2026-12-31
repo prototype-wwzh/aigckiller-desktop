@@ -207,6 +207,9 @@ export function GuideModal() {
               </div>
             </div>
             <p className="guide-note">以后想再看：左下角「新手指引」或侧栏「使用指南」都能随时打开。</p>
+            <p className="guide-note" style={{ marginTop: 10, fontSize: 12 }}>
+              许可与免责：个人与团体内部使用免费（非开源许可）；禁止出售、变相收费和修改软件，允许附带许可原样免费转发。软件按现状提供，不保证检测分数与使用结果；完整条款见「使用指南 → 许可、版权与免责声明」或安装包内 AIGCkiller-LICENSE.txt。
+            </p>
           </div>
         ) : null}
 

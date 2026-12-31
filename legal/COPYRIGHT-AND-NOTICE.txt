@@ -1,0 +1,67 @@
+Copyright and Official Distribution Notice
+版权与官方发布声明
+====================================================================
+
+Required Notice: Copyright (c) 2026 prototype-wwzh (https://github.com/prototype-wwzh/aigckiller-desktop)
+Official Source: https://github.com/prototype-wwzh/aigckiller-desktop/releases
+Official Repository: https://github.com/prototype-wwzh/aigckiller-desktop
+Contact for Licensing (GitHub Issues only): https://github.com/prototype-wwzh/aigckiller-desktop/issues
+Release Signing Key Fingerprint (GPG Ed25519): 854E7D39207F8FC2CB0F4FC7B8DBC1BA91E4CFC3
+
+----------------------------------------------------------------------
+一、著作权归属（Copyright Ownership）
+----------------------------------------------------------------------
+除下述第三方与上游组件外，本软件（AIGCkiller 桌面版）的用户界面、交互设计、图标与视觉资源、Electron 主进程与预加载代码、任务流水线编排代码、本地 HTTP API 与 MCP 接入代码、打包与签名脚本及相关说明文档的著作权归 prototype-wwzh 所有。
+
+Copyright (c) 2026 prototype-wwzh. All rights reserved.
+版权所有 (c) 2026 prototype-wwzh。保留一切权利。
+
+除本许可证（AIGCkiller-LICENSE.txt）明确授予的「个人与团体内部免费使用、附带完整许可的原样免费转发」两项有限权利外，著作权人未授予任何其他权利。许可证明确授予的权利均非独占、不可转让、不可再许可。
+
+----------------------------------------------------------------------
+二、著作权归属与发表时间的可核验证据（Evidence of Authorship & Publication）
+----------------------------------------------------------------------
+为防止他人冒名、抢先声称著作权或抵赖发表时间，以下公开且可独立核验的记录共同构成本软件著作权归属、版本历史与发布时间的客观证据：
+1. GitHub 官方公开仓库的完整 Git 提交历史（含提交哈希链、首次公开提交时间戳与标签）：
+   https://github.com/prototype-wwzh/aigckiller-desktop/commits/main
+2. 官方 GitHub Releases 版本页面上传记录及每个附件的公开哈希：
+   https://github.com/prototype-wwzh/aigckiller-desktop/releases
+3. 每个官方安装包对应的 GPG 分离签名（.asc 文件）与签名哈希清单（SHA256SUMS.txt 及其签名）。这些签名只能由持有对应私钥的发布者生成，私钥不随任何仓库或安装包分发。
+   发布公钥指纹：854E7D39207F8FC2CB0F4FC7B8DBC1BA91E4CFC3
+   公钥文件：AIGCkiller-release-key.asc（同时可在官方仓库 legal/ 目录获取）
+4. 源码仓库与每个安装包内保留的 Required Notice、LICENSE 与版权声明文本。
+
+提示：著作权自作品创作完成之日起自动产生，不以登记为前提；上述公开时间戳与不可伪造的私钥签名用于在发生争议时降低举证难度。如需更强证据力，权利持有人可在必要时对源码与发布页面办理公证保全或依法进行作品自愿登记。
+
+----------------------------------------------------------------------
+三、反假冒与平台投诉依据（Anti-Impersonation & Takedown Basis）
+----------------------------------------------------------------------
+1. 唯一官方发布渠道为 https://github.com/prototype-wwzh/aigckiller-desktop 及其 Releases 页面。任何在闲鱼、淘宝、拼多多、微信、QQ 群、网盘付费群、第三方下载站或其他平台以任何形式出售、收费分享、捆绑售卖本软件（无论原版还是改版）的行为，均未经授权。
+2. 任何去除版权信息、修改界面署名、换壳、二次封装后声称「自研」「原创」「独家开发」并发布的软件，均侵犯本软件桌面版封装代码的著作权并违反许可条款。
+3. 发现侵权线索时，可固定证据（网页/商品页截图或录屏、付款页面、聊天承诺记录、对方提供的安装包文件及其 SHA-256 哈希、公证保全记录），并通过以下合法途径处理：
+   - GitHub 平台：通过 GitHub DMCA Takedown 流程提交侵权通知（官方仓库的 Required Notice、提交历史与 License 文件可作为权属材料）；
+   - 其他网站/交易平台：使用该平台的知识产权侵权投诉通道，提交身份证明、权属证明（GitHub 发表记录与版权文件）与侵权链接；
+   - 必要时咨询专业律师，依法采取律师函、行政投诉或诉讼等法律措施。
+   （说明：以上为一般性维权路径提示，不构成针对个案的法律意见；具体法律适用以专业律师意见和有权机关认定为准。）
+
+----------------------------------------------------------------------
+四、第三方与上游权利保留（Third-Party & Upstream Attribution）
+----------------------------------------------------------------------
+1. 上游项目与名称：AIGCkiller 名称与核心规则/脚本源自上游开源项目 FuChuanPro/AIGCkiller（https://github.com/FuChuanPro/AIGCkiller ，提交 836cdc0），上游文件版权为 Copyright (c) 2026 FuChuanPro，按 MIT License 授权。上游文件原件位于 vendor/AIGCkiller/，其原始 LICENSE 完整保留。著作权人尊重上游 MIT 授权，不对上游开源原件本身主张排他专有权利，也不主张对上游名称的独占商标权。
+2. Electron 与 Chromium：Electron 版权归 Electron contributors 与 GitHub Inc. 等所有（MIT License），Chromium 版权归其贡献者所有（BSD 等许可）。安装包根目录下 Electron 自带的 LICENSE 与 LICENSES.chromium.html 属于其原权利人，原样保留。
+3. 前端组件：React / React DOM（Meta Platforms, MIT）、marked（MIT 及 Markdown BSD 许可）、DOMPurify（Apache-2.0 或 MPL-2.0 双许可）版权归各自作者所有，详见 THIRD-PARTY-NOTICES.txt。
+4. Python 依赖：python-docx、lxml、beautifulsoup4、PyMuPDF 由用户在本机自行安装，版权归各自作者所有，不随本安装包分发。
+
+----------------------------------------------------------------------
+五、商标与品牌不关联声明（Trademark Non-Affiliation）
+----------------------------------------------------------------------
+本软件为独立开发的第三方工具，与以下机构或产品不存在任何隶属、合资、官方合作、授权代理或背书关系：
+- 知网（CNKI）及其运营公司；
+- 维普（VIP / 维普资讯）及其运营公司；
+- DeepSeek（深度求索）、OpenAI 或其他大模型服务商。
+上述名称、标识与商标均归各自权利人所有。本软件仅在用户自备相应报告和模型接口的前提下提供格式解析与文本处理兼容功能。请勿将本软件宣传为「知网官方工具」「维普官方合作工具」或任何厂商官方出品。
+
+----------------------------------------------------------------------
+六、免责声明（No Warranty & Limitation of Liability）
+----------------------------------------------------------------------
+本软件按「现状」（AS IS）提供，不附带任何明示或默示担保（含对检测结果分数、通过率、适销性与特定用途适用性的担保）。在法律允许的最大范围内，著作权人不对因使用或无法使用本软件产生的任何直接或间接损失（含论文被拒、学位或答辩影响、账号封禁、数据丢失、接口费用损失等）承担赔偿责任；依法不得预先排除或限制的责任除外。详见 AIGCkiller-LICENSE.txt 第 8、9 条。

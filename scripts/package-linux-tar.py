@@ -40,7 +40,7 @@ def main() -> None:
                 ti = tar.gettarinfo(full, arcname=arc)
                 ti.uid = ti.gid = 0
                 ti.uname = ti.gname = "root"
-                if rel.startswith("resources/app/"):
+                if rel.startswith("resources/app/") or fn.lower().endswith((".txt", ".asc")):
                     ti.mode = 0o644
                 elif fn == "chrome-sandbox":
                     ti.mode = 0o4755

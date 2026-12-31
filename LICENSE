@@ -1,168 +1,158 @@
-Copyright (c) 2026 prototype-wwzh
+Copyright (c) 2026 prototype-wwzh. All rights reserved.
+版权所有 © 2026 prototype-wwzh。保留一切权利。
 
 Required Notice: Copyright (c) 2026 prototype-wwzh (https://github.com/prototype-wwzh/aigckiller-desktop)
+Official Source: https://github.com/prototype-wwzh/aigckiller-desktop/releases
 
-# PolyForm Shield License 1.0.0
+# AIGCkiller Desktop Free Use License 1.0
+# AIGCkiller 桌面版专有免费使用许可证 1.0
 
-<https://polyformproject.org/licenses/shield/1.0.0>
+This is a source-available, proprietary freeware license, NOT an Open Source Initiative (OSI) approved open source license.
+本许可证属于「源码可见的专有免费软件许可」，不属于开放源代码促进会（OSI）定义的开源许可证。
 
-## Acceptance
+本许可证提供中文与英文文本，两者含义保持一致；如对条款含义存在不同理解，以中文文本为准。
+Both Chinese and English texts are provided and intended to have the same meaning; in case of any divergence, the Chinese text prevails.
 
-In order to get any license under these terms, you must agree
-to them as both strict obligations and conditions to all
-your licenses.
+====================================================================
+第一部分：中文文本
+====================================================================
 
-## Copyright License
+1. 适用范围与定义
+1.1 「本软件」指由著作权人 prototype-wwzh 在本仓库及官方 Releases 中发布的 AIGCkiller 桌面版程序、用户界面、图标与视觉设计、Electron 主进程与预加载代码、流水线编排代码、本地 HTTP API 与 MCP 接入代码、打包脚本、说明文档及随附安装包。
+1.2 上游项目 FuChuanPro/AIGCkiller 位于 vendor/AIGCkiller/ 目录下的原样文件、Electron/Chromium 运行时及第三方开源组件不适用本许可证，分别适用其各自原始许可（见第 10 条）。
+1.3 「著作权人」指 prototype-wwzh（GitHub 账号：https://github.com/prototype-wwzh）。「你」指下载、接收、安装或使用本软件的个人或组织。「团体」指公司、企业、学校、科研机构、事业单位、工作室及其他任何组织或法人实体。
 
-The licensor grants you a copyright license for the
-software to do everything you might do with the software
-that would otherwise infringe the licensor's copyright
-in it for any permitted purpose.  However, you may
-only distribute the software according to [Distribution
-License](#distribution-license) and make changes or new works
-based on the software according to [Changes and New Works
-License](#changes-and-new-works-license).
+2. 授予的权利（个人与团体免费内部使用）
+2.1 只要你严格遵守本许可证的全部条款，著作权人授予你一项非独占、不可转让、不可再许可、免许可费的许可：你所在的个人或团体可以免费下载、解压、安装并在本机运行未加修改的本软件，用于自身的学习、研究与内部办公。
+2.2 个人用户与团体用户（含企业、学校、机构）在上述内部自用范围内均无需向著作权人支付软件许可费用。除本许可证明确授予的权利外，著作权人保留一切权利。
 
-## Distribution License
+3. 允许的原样免费转发
+3.1 你可以将官方发布的、未经任何修改的安装包或源码压缩包原封不动地复制并免费转发给第三方（例如发给朋友或上传到公开下载页面），但必须同时满足以下全部条件：
+  (1) 不向接收者收取任何直接、间接或变相费用（详见第 4 条）；
+  (2) 完整附带本许可证全文文件（LICENSE 或 AIGCkiller-LICENSE.txt）、本文件顶部及随附 COPYRIGHT-AND-NOTICE.txt 中的所有 Required Notice: 纯文本行与版权声明，以及 THIRD-PARTY-NOTICES 文件；
+  (3) 保留并标明官方发布地址（https://github.com/prototype-wwzh/aigckiller-desktop/releases），不得冒充官方、不得暗示与著作权人存在合作或背书关系；
+  (4) 不得修改安装包内任何文件（包括重新压缩时增删文件、替换说明、植入链接或捆绑其他软件）。
 
-The licensor grants you an additional copyright license
-to distribute copies of the software.  Your license
-to distribute covers distributing the software with
-changes and new works permitted by [Changes and New Works
-License](#changes-and-new-works-license).
+4. 禁止销售、出售与变相收费（核心限制）
+未经著作权人事先书面明确授权，严禁任何个人或团体从事下列任一行为：
+4.1 销售、出售、转售、倒买倒卖本软件（包括安装包、压缩包、解压目录、源码或其任何部分），无论是否修改过、无论是否以「正版」「官方授权」「渠道版」「内部版」等名义宣传；
+4.2 对获取、下载、解压、安装或复制本软件收取任何费用或设置任何付费门槛，包括但不限于：下载费、云盘提取码费、会员费、VIP 费、群费、付费社群入群门槛、赞助解锁、付费打赏后才提供下载链接、付费课程或资料捆绑附送、装机预装收费、以「远程安装费」「技术服务费」「辛苦费」等名义变相收费；
+4.3 将本软件与任何商品、课程、培训、会员权益或服务捆绑搭售，或以本软件作为吸引付费购买的赠品、引流品或噱头；
+4.4 将本软件托管为面向外部用户提供同类文本改写功能的在线服务（SaaS / 网页版 / API 服务）并直接或间接收费，或以此作为经营业务牟利（团体在内部局域网内仅供本单位员工内部办公自用、不对外收费的除外）；
+4.5 以任何方式利用本软件的名称、界面或官方署名进行收费营销，使他人误以为是著作权人收费出售的产品。
 
-## Notices
+5. 禁止修改、逆向与二次封装（核心限制）
+未经著作权人事先书面明确授权，严禁：
+5.1 修改、增删、改编或翻译本软件的源代码、编译后代码、用户界面文字与布局、图标与图片资源、配置文件、提示词编排逻辑或本许可证文件；
+5.2 对本软件进行反编译、反汇编、脱壳、逆向工程或以其他方式试图还原源代码（适用法律明确规定不得通过合同排除的有限情形除外，且仅限于该法定最低限度）；
+5.3 删除、遮挡、隐藏、篡改本软件中或随附文件内的版权信息、著作权人标识、许可声明、Required Notice 文本、官方渠道声明、第三方许可声明或签名与校验信息；
+5.4 制作、使用或分发本软件的修改版、衍生作品、改壳版、换皮版、二次封装版、破解版、补丁包、DLL 注入或 Hook 修改包；仅允许为正常安装或解压和运行原版软件而进行的内存加载与临时文件解包；
+5.5 将本软件的专有代码、界面设计或编排逻辑复制、抽取或改写后用于制作另一款软件、插件、网页或产品（无论是否免费发布）。
 
-You must ensure that anyone who gets a copy of any part of
-the software from you also gets a copy of these terms or the
-URL for them above, as well as copies of any plain-text lines
-beginning with `Required Notice:` that the licensor provided
-with the software.  For example:
+6. 官方原版与完整性核验
+6.1 官方唯一发布渠道为 https://github.com/prototype-wwzh/aigckiller-desktop 及其 Releases 页面。任何第三方分发的「破解版」「绿色修改版」「会员版」「去限制版」均非著作权人发布，不受本许可证授权，著作权人不对其安全性负责。
+6.2 鼓励你通过随附的 VERIFY-SIGNATURE.txt 核对 SHA-256 哈希值与 GPG 签名（公钥指纹：854E7D39207F8FC2CB0F4FC7B8DBC1BA91E4CFC3），以确认文件未被篡改。
 
-> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+7. 用户责任、合规与学术诚信
+7.1 本软件仅为文本处理与格式转换辅助工具。你保证对输入的论文、报告及其他材料拥有合法使用权，并自行对输入内容与改写结果负责。
+7.2 你应当遵守所在学校、科研机构、期刊、用人单位及考试机构关于学术诚信、论文写作与人工智能工具使用的规定，以及知网、维普等检测平台的服务条款。是否允许使用此类工具、使用范围与披露义务由你自行判断并承担后果。
+7.3 严禁将本软件用于违反法律法规、考试纪律、学术不端规定或侵犯他人著作权、商业秘密、个人信息的用途。因你的使用行为（包括送检、提交改写稿、公开发表或使用外部模型接口）引起的任何争议、处罚或损失，由你自行承担。
 
-## Changes and New Works License
+8. 免责声明（按现状提供，不作任何保证）
+本软件按「现状」（AS IS）提供，在法律允许的最大范围内，著作权人不提供任何明示或默示的担保或条件，包括但不限于对适销性、特定用途适用性、不侵权、稳定无故障运行、持续可用性的担保。著作权人特别不保证：
+  (1) 改写后的文本一定能降低知网、维普或任何检测平台或模型的 AI 检测率或重复率，也不保证任何具体数值、通过率或检测结果；
+  (2) 大模型生成的文本完全符合原意、不存在事实错误或语病，或能保留所有专业表述细节；
+  (3) 外部模型服务商接口持续可用、不调整价格或完全不发生数据风险。
+你应自行备份原始论文与报告，并在提交前逐段审阅核对改写结果。使用外部模型接口和向检测平台送检产生的费用与安全风险由你自行承担。
 
-The licensor grants you an additional copyright license to
-make changes and new works based on the software for any
-permitted purpose.
+9. 责任限制（保护著作权人个人财产）
+9.1 在法律允许的最大范围内，对于因本许可证、本软件（或其性质、使用、误用、无法使用）引起的任何直接、间接、附带、特殊、惩罚性或后果性损害（包括但不限于论文被拒稿、答辩或学位受影响、学术处分、账号封禁、数据或文件损坏丢失、利润损失、商誉损失、大模型接口扣费或送检费用损失），无论基于合同、侵权、过失或其他任何法律理论，即使著作权人已被告知发生该等损害的可能性，著作权人均不承担赔偿责任。
+9.2 在适用法律允许限制赔偿责任的范围内，著作权人就本软件向你承担的累计赔偿责任总额，不超过你因获取本软件向著作权人实际支付的软件许可费用（本软件免费提供，故为人民币 0 元）。
+9.3 法定不可免责事项：上述免责与责任限制不适用于适用法律明确规定不得预先排除或限制的责任（例如因故意或重大过失造成对方人身损害或财产损失而依法不得免责的情形）。
 
-## Patent License
+10. 第三方组件与上游开源代码的许可边界
+10.1 vendor/AIGCkiller/ 内的上游脚本与规则文档是开源项目 FuChuanPro/AIGCkiller（提交 836cdc0）的原样副本，著作权归其原作者（Copyright (c) 2026 FuChuanPro）所有，按 MIT License 授权（原文见 vendor/AIGCkiller/LICENSE）。本许可证不限制上游原件依 MIT 许可所享有的权利，也不要求上游原件改按本许可证授权；但你不得将上游名称或本软件整体冒充为你原创并受本软件专有许可保护的商品。
+10.2 Electron、Chromium、React、marked、DOMPurify 等组件的许可与完整声明见随附 THIRD-PARTY-NOTICES 文件，并须一并保留（Electron 自带的 LICENSE 与 LICENSES.chromium.html 不得删除）。本软件运行时调用的 Python 依赖包（python-docx、lxml、beautifulsoup4、PyMuPDF）由你在本机自行安装，不随本软件分发；其各自许可（其中 PyMuPDF 为 AGPL-3.0 或商业双许可）由你自行遵守。若你超出本许可证授权范围二次开发，不得借此违反任何第三方许可。
 
-The licensor grants you a patent license for the software that
-covers patent claims the licensor can license, or becomes able
-to license, that you would infringe by using the software.
+11. 违约与授权终止
+11.1 一旦你违反本许可证的任何条款（尤其是第 4 条禁止销售或变相收费、第 5 条禁止修改），你所获得的全部许可与授权立即自动终止，无须著作权人另行通知或给予宽限期。
+11.2 授权终止后，你必须立即停止使用本软件，删除你持有或控制的所有副本（含备份与网盘分享），立即下架、撤回或停止传播你已发布的任何安装包、修改版、收费链接或相关商品，并消除影响。
+11.3 因你的违约行为给著作权人造成损失的，你应依法赔偿著作权人的损失及为制止违约、维护权利所支出的合理开支（包括但不限于律师费、公证费、鉴定费、诉讼费、保全费及合理差旅费）。
+11.4 本许可证终止后，第 7、8、9、10、11 条及版权声明继续有效。
 
-## Noncompete
+12. 许可咨询与书面授权渠道
+12.1 著作权人接受商业授权洽谈（如合法付费授权），唯一公开联系渠道为官方仓库 Issues：
+    https://github.com/prototype-wwzh/aigckiller-desktop/issues
+12.2 任何商业授权、修改授权或收费分发授权，须由著作权人通过上述官方渠道明确以文字作出，不得由本许可证默示推定。沉默、未回复或第三方声称「作者同意」均不构成授权。
 
-Any purpose is a permitted purpose, except for providing any
-product that competes with the software or any product the
-licensor or any of its affiliates provides using the software.
+====================================================================
+PART II: ENGLISH TEXT (Reference Translation; Chinese Prevails)
+====================================================================
 
-## Competition
+1. Scope and Definitions
+1.1 The "Software" means the AIGCkiller desktop application published by the Licensor prototype-wwzh in this repository and official Releases, including its executable builds, user interface, icons and visual design, Electron main and preload code, pipeline orchestration code, local HTTP API and MCP integration code, packaging scripts, documentation and accompanying installers.
+1.2 The upstream files in vendor/AIGCkiller/ (from FuChuanPro/AIGCkiller), the Electron/Chromium runtimes and third-party components are governed by their own licenses and are not subject to this License (see Section 10).
+1.3 The "Licensor" means prototype-wwzh (GitHub: https://github.com/prototype-wwzh). "You" means any individual or organization that downloads, receives, installs or uses the Software. "Organization" includes companies, schools, research institutes, public institutions, studios and any other legal entities.
 
-Goods and services compete even when they provide functionality
-through different kinds of interfaces or for different technical
-platforms.  Applications can compete with services, libraries
-with plugins, frameworks with development tools, and so on,
-even if they're written in different programming languages
-or for different computer architectures.  Goods and services
-compete even when provided free of charge.  If you market a
-product as a practical substitute for the software or another
-product, it definitely competes.
+2. Grant of Rights (Free Internal Use for Individuals and Organizations)
+2.1 Subject to your strict compliance with this License, the Licensor grants you a non-exclusive, non-transferable, non-sublicensable, royalty-free license to download, extract, install and run unmodified copies of the Software locally for your own internal learning, research and office use, free of charge, whether you are an individual or an Organization (including companies, schools and institutions).
+2.2 All rights not expressly granted by this License are reserved by the Licensor.
 
-## New Products
+3. Permitted Unmodified Free Redistribution
+3.1 You may copy and redistribute unmodified copies of the official installer archives or source archives free of charge to third parties, strictly provided that:
+  (1) you charge recipients no direct, indirect or disguised fees (see Section 4);
+  (2) you include complete copies of this License file (LICENSE or AIGCkiller-LICENSE.txt), every "Required Notice:" plain-text line and copyright notice provided with the Software (including in COPYRIGHT-AND-NOTICE.txt), and the THIRD-PARTY-NOTICES file;
+  (3) you retain and state the official source URL (https://github.com/prototype-wwzh/aigckiller-desktop/releases), without impersonating the official publisher or implying endorsement or partnership by the Licensor;
+  (4) you modify no file inside the archive (including adding or removing files when re-zipping, replacing instructions, injecting links or bundling other software).
 
-If you are using the software to provide a product that does
-not compete, but the licensor or any of its affiliates brings
-your product into competition by providing a new version of
-the software or another product using the software, you may
-continue using versions of the software available under these
-terms beforehand to provide your competing product, but not
-any later versions.
+4. Prohibition of Sale and Disguised Charging (Core Restriction)
+Without prior express written authorization from the Licensor, no individual or Organization may:
+4.1 Sell, resell, market for sale or commercially distribute the Software (including archives, extracted folders, source code or any part of it), whether modified or unmodified, under any label (including "genuine", "officially licensed", "channel edition" or "internal edition");
+4.2 Charge any fee or impose any paywall condition on obtaining, downloading, extracting, installing or copying the Software — including download fees, cloud-drive extraction code fees, membership or VIP fees, group-joining fees, paid-group gating, sponsored-unlock tiers, paywalled tips or donations required to obtain download links, bundling with paid courses or materials, paid pre-installation, or disguised "remote installation fees" or "service fees";
+4.3 Bundle the Software with goods, courses, training, memberships or services, or use it as a gift, lure or promotional item to induce paid purchases;
+4.4 Host the Software as an external-facing online service (SaaS, web service or paid API service) providing equivalent text-rewriting functionality for direct or indirect commercial gain (internal use by an Organization solely for its own staff on an internal network with no external charging is permitted);
+4.5 Use the Software's name, interface or attribution in commercial marketing in a way that misleads others into believing it is a paid product sold by the Licensor.
 
-## Discontinued Products
+5. Prohibition of Modification, Reverse Engineering and Repackaging (Core Restriction)
+Without prior express written authorization from the Licensor, you must not:
+5.1 Modify, delete, add to, adapt or translate the Software's source code, compiled code, UI text or layout, icons or image assets, configuration files, prompt orchestration logic or this License file;
+5.2 Decompile, disassemble, unpack, reverse engineer or otherwise attempt to derive source code from the Software (except solely to the minimum extent where applicable law expressly prohibits contractual exclusion);
+5.3 Remove, obscure, hide or alter copyright notices, Licensor attribution, license notices, "Required Notice:" lines, official-source notices, third-party notices or signature and integrity information in the Software or accompanying files;
+5.4 Create, use or distribute modified versions, derivative works, reskinned versions, repackaged versions, cracked versions, patch packages or DLL-injection or hooking modifications of the Software (normal loading into memory and temporary unpacking required to install or extract and run the original Software is permitted);
+5.5 Copy, extract or rework the Software's proprietary code, UI design or orchestration logic into another software product, plugin, website or service (whether distributed free of charge or commercially).
 
-You may begin using the software to compete with a product
-or service that the licensor or any of its affiliates has
-stopped providing, unless the licensor includes a plain-text
-line beginning with `Licensor Line of Business:` with the
-software that mentions that line of business.  For example:
+6. Official Originals and Integrity Verification
+6.1 The sole official distribution channel is https://github.com/prototype-wwzh/aigckiller-desktop and its Releases page. Any third-party "cracked", "green modified", "VIP" or "unlocked" edition is not published or endorsed by the Licensor.
+6.2 You are encouraged to verify SHA-256 checksums and GPG signatures per VERIFY-SIGNATURE.txt (signing key fingerprint: 854E7D39207F8FC2CB0F4FC7B8DBC1BA91E4CFC3).
 
-> Licensor Line of Business: YoyodyneCMS Content Management
-System (http://example.com/cms)
+7. User Responsibility, Compliance and Academic Integrity
+7.1 The Software is a text-processing and format-conversion assistant only. You warrant that you have lawful rights to use the papers, reports and other materials you submit, and you are solely responsible for inputs and outputs.
+7.2 You must comply with the academic integrity, writing and AI-use rules of your school, research institution, journal, employer or examination body, and with the terms of service of platforms such as CNKI and VIP. You are solely responsible for determining whether such use is permitted and for any required disclosure.
+7.3 You must not use the Software for any purpose that violates laws or regulations, examination discipline or academic misconduct rules, or infringes copyright, trade secrets or personal information. You bear all consequences arising from your use (including submission to detection platforms, publishing rewritten text or using external model APIs).
 
-## Sales of Business
+8. Disclaimer of Warranty (AS IS)
+The Software is provided "AS IS", and to the maximum extent permitted by law, the Licensor disclaims all warranties and conditions, express or implied, including merchantability, fitness for a particular purpose, non-infringement, uninterrupted or error-free operation and continued availability. The Licensor expressly does not warrant that:
+  (1) rewritten text will reduce AI-detection or plagiarism scores on CNKI, VIP or any other detection platform or model, or achieve any specific score or pass rate;
+  (2) model-generated text is free of factual errors, semantic drift or grammatical issues, or preserves every nuance;
+  (3) external model provider APIs will remain available, maintain pricing or completely eliminate data risks.
+Back up your original files and review all output before use. Fees and data risks of external model APIs and detection platforms are yours alone.
 
-If the licensor or any of its affiliates sells a line of
-business developing the software or using the software
-to provide a product, the buyer can also enforce
-[Noncompete](#noncompete) for that product.
+9. Limitation of Liability (Protection of Licensor's Personal Property)
+9.1 To the maximum extent permitted by law, the Licensor shall not be liable for any direct, indirect, incidental, special, punitive or consequential damages (including rejection of a paper, effects on defense or degree, academic sanctions, account suspension, loss or corruption of data or files, lost profits, loss of reputation, or model API and testing fees) arising out of this License, the Software, or its use, misuse or inability to be used, under any legal theory (contract, tort, negligence or otherwise), even if advised of the possibility of such damages.
+9.2 Where limitation of liability is permitted by applicable law, the Licensor's aggregate liability to you shall not exceed the license fee you actually paid to the Licensor for the Software (zero since the Software is provided free of charge).
+9.3 Non-excludable liability: Nothing in this Section excludes or limits liability that applicable law expressly prohibits from being excluded or limited in advance (such as liability for personal injury or property damage caused by intent or gross negligence where non-excludable by law).
 
-## Fair Use
+10. Third-Party and Upstream License Boundary
+10.1 Files under vendor/AIGCkiller/ are unmodified copies from FuChuanPro/AIGCkiller (commit 836cdc0), Copyright (c) 2026 FuChuanPro, licensed under the MIT License (see vendor/AIGCkiller/LICENSE). This License does not restrict rights in those upstream files under MIT. However, you may not misrepresent the upstream name or the Software as a whole as your own original commercial product under this License.
+10.2 Electron, Chromium, React, marked and DOMPurify are governed by their own licenses stated in THIRD-PARTY-NOTICES (Electron's own LICENSE and LICENSES.chromium.html must be preserved). Python dependencies (python-docx, lxml, beautifulsoup4, PyMuPDF) are installed by you on your own machine and not bundled by the Licensor; you must comply with their licenses (PyMuPDF is dual-licensed AGPL-3.0 or commercial).
 
-You may have "fair use" rights for the software under the
-law. These terms do not limit them.
+11. Breach and Termination
+11.1 If you breach any term of this License (especially Sections 4 or 5), all rights and licenses granted to you terminate automatically and immediately without notice or cure period.
+11.2 Upon termination, you must immediately stop using the Software, delete all copies in your possession or control (including backups and cloud shares), remove, withdraw or cease distributing any archives, modified versions, paid links or listings you published, and eliminate ongoing effects.
+11.3 You are liable for losses caused to the Licensor by your breach and for reasonable enforcement expenses incurred to stop the breach and protect the Licensor's rights (including attorney fees, notarization fees, expert or appraisal fees, court filing fees, preservation fees and reasonable travel expenses).
+11.4 Sections 7, 8, 9, 10 and 11 and copyright notices survive termination.
 
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of
-your licenses to anyone else, or prevent the licensor from
-granting licenses to anyone else.  These terms do not imply
-any other licenses.
-
-## Patent Defense
-
-If you make any written claim that the software infringes or
-contributes to infringement of any patent, your patent license
-for the software granted under these terms ends immediately. If
-your company makes such a claim, your patent license ends
-immediately for work on behalf of your company.
-
-## Violations
-
-The first time you are notified in writing that you have
-violated any of these terms, or done anything with the software
-not covered by your licenses, your licenses can nonetheless
-continue if you come into full compliance with these terms,
-and take practical steps to correct past violations, within
-32 days of receiving notice.  Otherwise, all your licenses
-end immediately.
-
-## No Liability
-
-***As far as the law allows, the software comes as is, without
-any warranty or condition, and the licensor will not be liable
-to you for any damages arising out of these terms or the use
-or nature of the software, under any kind of legal claim.***
-
-## Definitions
-
-The **licensor** is the individual or entity offering these
-terms, and the **software** is the software the licensor makes
-available under these terms.
-
-A **product** can be a good or service, or a combination
-of them.
-
-**You** refers to the individual or entity agreeing to these
-terms.
-
-**Your company** is any legal entity, sole proprietorship,
-or other kind of organization that you work for, plus all
-its affiliates.
-
-**Affiliates** means the other organizations than an
-organization has control over, is under the control of, or is
-under common control with.
-
-**Control** means ownership of substantially all the assets of
-an entity, or the power to direct its management and policies
-by vote, contract, or otherwise.  Control can be direct or
-indirect.
-
-**Your licenses** are all the licenses granted to you for the
-software under these terms.
-
-**Use** means anything you do with the software requiring one
-of your licenses.
+12. Licensing Inquiries and Written Authorization Channel
+12.1 Commercial licensing inquiries (where lawful paid authorization may be negotiated) go exclusively through the official repository Issues page:
+    https://github.com/prototype-wwzh/aigckiller-desktop/issues
+12.2 Any commercial, modification or paid-redistribution license must be expressly stated in writing by the Licensor through that official channel and cannot be implied. Silence, non-response or third-party claims that "the author agreed" do not constitute authorization.

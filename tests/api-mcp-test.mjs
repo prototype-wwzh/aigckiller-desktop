@@ -1,8 +1,8 @@
 // 本地 HTTP API 与 MCP 接入全链路自动化测试（自包含：自动拉起 Mock 模型、桌面应用、MCP 子进程与官方 SDK 客户端，测完自动清理退出）。
 // 用法：
 //   npm run test:api                                  # 测开发版
-//   ACG_TEST_EXE="D:\...\AIGCkiller.exe" npm run test:api  # 测打包后的安装版（传入 exe 绝对路径）
-// 环境变量：ACG_PYTHON（默认 D:\python\python.exe）
+//   ACG_TEST_EXE="<安装目录>/AIGCkiller.exe" npm run test:api  # 测打包后的安装版（传入 exe 绝对路径）
+// 环境变量：ACG_PYTHON（默认自动使用系统 PATH 中的 python）
 import fs from 'node:fs';
 import net from 'node:net';
 import http from 'node:http';

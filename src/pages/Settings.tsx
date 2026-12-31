@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import { useApp } from '../lib/app-context';
 import { Icon } from '../components/Icons';
 import { Banner, Button, Field, InfoTip, Segmented, Switch, useToast } from '../components/ui';
+import { LegalModal } from '../components/LegalModal';
 
 const PRESETS: { id: string; name: string; baseUrl: string; model: string; hint?: string }[] = [
   { id: 'deepseek', name: 'DeepSeek', baseUrl: 'https://api.deepseek.com', model: 'deepseek-chat', hint: '推荐新手选它：中文改写稳、价格低，直接就能用' },
@@ -36,6 +37,7 @@ export function SettingsPage() {
   const [installing, setInstalling] = useState(false);
   const [installLog, setInstallLog] = useState<string[]>([]);
   const [checking, setChecking] = useState(false);
+  const [legalOpen, setLegalOpen] = useState(false);
   const [apiInfo, setApiInfo] = useState<ApiServerInfo | null>(null);
   const [apiBusy, setApiBusy] = useState(false);
   const [showToken, setShowToken] = useState(false);
@@ -665,28 +667,64 @@ export function SettingsPage() {
                 <div className="about-v">AIGCkiller 桌面版 v{info?.version ?? '1.0.0'}</div>
               </div>
               <div className="about-item">
-                <div className="about-k">开源许可</div>
-                <div className="about-v">MIT License</div>
+                <div className="about-k">使用许可（非开源协议）</div>
+                <div className="about-v">个人与团体内部免费 · 禁止出售与修改</div>
+              </div>
+              <div className="about-item">
+                <div className="about-k">版权归属</div>
+                <div className="about-v">© 2026 prototype-wwzh（保留所有权利）</div>
               </div>
               <div className="about-item">
                 <div className="about-k">规则与脚本来源</div>
                 <div className="about-v">
-                  <button type="button" className="link-btn" onClick={() => window.open('https://github.com/FuChuanPro/AIGCkiller', '_blank')}>
-                    FuChuanPro/AIGCkiller ↗
+                  <button
+                    type="button"
+                    className="link-btn"
+                    onClick={() => void api.app.openOfficial('upstream').catch((e) => toast(e instanceof Error ? e.message : String(e), 'error'))}
+                  >
+                    FuChuanPro/AIGCkiller（上游 MIT）↗
                   </button>
                 </div>
               </div>
               <div className="about-item">
-                <div className="about-k">合规提示</div>
-                <div className="about-v">它只帮你把论文写得更自然，不保证任何检测平台的分数；定稿前请自己通读改过的段落，核对数据、引用和专业名词。</div>
+                <div className="about-k">官方发布与下载</div>
+                <div className="about-v">
+                  <button
+                    type="button"
+                    className="link-btn"
+                    onClick={() => void api.app.openOfficial('releases').catch((e) => toast(e instanceof Error ? e.message : String(e), 'error'))}
+                  >
+                    GitHub Releases 官方下载页 ↗
+                  </button>
+                </div>
+              </div>
+              <div className="about-item" style={{ gridColumn: '1 / -1' }}>
+                <div className="about-k">合规与免责提示</div>
+                <div className="about-v">本软件按现状免费提供，不保证任何检测平台的分数；请自行备份原稿，定稿前通读改写段落核对数据与引用，并遵守学校或期刊的学术规范。</div>
               </div>
             </div>
-            <Banner tone="info" icon="info">
-              规则文档和四个脚本（读报告、检查、写回 Word、收割）都来自开源项目 AIGCkiller，原样内置在应用里，没有改动。
-            </Banner>
+            <div className="row" style={{ marginTop: 14, flexWrap: 'wrap' }}>
+              <Button variant="secondary" size="sm" icon="fileText" onClick={() => setLegalOpen(true)}>
+                查看许可与版权全文
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                icon="external"
+                onClick={() => void api.app.openOfficial('issues').catch((e) => toast(e instanceof Error ? e.message : String(e), 'error'))}
+              >
+                商业授权洽谈（官方 Issues）
+              </Button>
+            </div>
+            <div style={{ marginTop: 12 }}>
+              <Banner tone="info" icon="info">
+                桌面版界面、流程编排与接入代码版权归 prototype-wwzh（专有免费许可，禁售禁改）。规则文档与四个 Python 脚本来自上游开源项目 FuChuanPro/AIGCkiller（MIT，原样内置未改动），第三方许可原文见随附 THIRD-PARTY-NOTICES.txt。
+              </Banner>
+            </div>
           </div>
         </section>
       </div>
+      <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
     </div>
   );
 }
