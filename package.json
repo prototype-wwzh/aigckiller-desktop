@@ -1,0 +1,46 @@
+{
+  "name": "aigckiller-desktop",
+  "productName": "AIGCkiller",
+  "version": "1.0.0",
+  "description": "AIGCkiller 桌面版 —— 知网 / 维普 AIGC 检测标红段落改写与十保一收割工具",
+  "main": "dist-electron/main.cjs",
+  "author": "AIGCkiller Desktop Contributors",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build && node scripts/start.mjs",
+    "start": "node scripts/start.mjs",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run build:renderer && npm run build:electron",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && node scripts/package.mjs",
+    "package:win": "npm run build && node scripts/package.mjs win32",
+    "package:mac": "npm run build && node scripts/package.mjs darwin",
+    "package:linux": "npm run build && node scripts/package.mjs linux",
+    "test:backend": "esbuild tests/e2e-entry.ts --bundle --platform=node --format=cjs --outfile=tests/.tmp/e2e.cjs --external:electron --log-level=warning && node tests/.tmp/e2e.cjs",
+    "test:ui": "node tests/ui-run.mjs",
+    "test:api": "node tests/api-mcp-test.mjs",
+    "icon": "python scripts/make-icon.py"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.4",
+    "marked": "^15.0.6"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "45.8.3",
+    "esbuild": "^0.28.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "overrides": {
+    "glob": "^15.0.20"
+  }
+}

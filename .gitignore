@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dist-electron/
+release/
+tests/.tmp/
+tests/fixtures/
+*.log
+.DS_Store
+Thumbs.db
+
+# Python 缓存（含本机绝对路径）
+__pycache__/
+*.py[cod]
+
+# 环境变量、密钥与证书防误传
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+.gnupg/
