@@ -93,9 +93,14 @@ def ensure_key(gpg: str, home: Path) -> str:
 
 
 def target_archives(release_dir: Path, version: str) -> list[Path]:
+    """当前版本参与发布的全部文件：Windows NSIS 安装器（若存在）+ 各平台免安装压缩包。
+
+    严格按 version 精确匹配文件名，目录里遗留的旧版本安装包不会被混入当前清单。
+    """
     names = [
-        f"AIGCkiller-linux-x64-v{version}.tar.gz",
+        f"AIGCkiller-Setup-{version}.exe",
         f"AIGCkiller-win32-x64-v{version}.zip",
+        f"AIGCkiller-linux-x64-v{version}.tar.gz",
         f"AIGCkiller-darwin-x64-v{version}.zip",
         f"AIGCkiller-darwin-arm64-v{version}.zip",
     ]
@@ -105,7 +110,7 @@ def target_archives(release_dir: Path, version: str) -> list[Path]:
 def verify_dir(gpg: str | None, home: Path, release_dir: Path, version: str) -> int:
     archives = target_archives(release_dir, version)
     if not archives:
-        print(f"[verify] 在 {release_dir} 没找到 v{version} 的发布压缩包")
+        print(f"[verify] 在 {release_dir} 没找到 v{version} 的发布文件")
         return 1
     failed = 0
 
@@ -169,7 +174,7 @@ def main() -> int:
     with open(sums_file, "w", encoding="utf-8", newline="\n") as f:
         for a in archives:
             f.write(f"{sha256_file(a)}  {a.name}\n")
-    print(f"[sign] 已生成 {sums_file.name}（覆盖 {len(archives)} 个压缩包）")
+    print(f"[sign] 已生成 {sums_file.name}（覆盖 {len(archives)} 个当前版本发布文件）")
 
     if not gpg:
         print("[sign] 未找到 gpg，已跳过 GPG 签名（SHA256SUMS.txt 已生成；安装 GnuPG 或把 gpg 加入 PATH 后可重跑本脚本）")
@@ -185,7 +190,7 @@ def main() -> int:
         run_gpg(gpg, home, ["--local-user", fpr, "--armor", "--detach-sign", "--output", gpg_path(gpg, asc), gpg_path(gpg, arc)])
     sums_sig = release_dir / (SUMS_FILENAME + ".asc")
     run_gpg(gpg, home, ["--local-user", fpr, "--armor", "--detach-sign", "--output", gpg_path(gpg, sums_sig), gpg_path(gpg, sums_file)])
-    print(f"[sign] 已为 {len(archives)} 个压缩包与清单生成 GPG 分离签名（.asc）")
+    print(f"[sign] 已为 {len(archives)} 个发布文件与清单生成 GPG 分离签名（.asc）")
 
     rc = verify_dir(gpg, home, release_dir, version)
     if rc != 0:

@@ -136,7 +136,39 @@ for (const b of built) {
     console.warn(`[package] 压缩失败（可手动压缩 ${b.folder}）：${(r.stderr || r.stdout || '').trim().slice(0, 200)}`);
   }
 }
-console.log('\n[package] 全部完成：' + built.map((b) => b.folder).join('、') + (darwinTargets.length ? '、' + darwinTargets.map((t) => `AIGCkiller-darwin-${t.arch}-v${pkg.version}.zip`).join('、') : ''));
+// Windows NSIS 安装向导程序（Setup.exe）：自动创建桌面快捷方式、开始菜单项与卸载程序
+let setupExePath = '';
+if (want('win32')) {
+  console.log('\n[package] 正在构建 Windows 安装向导程序（NSIS Setup.exe）…');
+  const ebCli = path.join(root, 'node_modules', 'electron-builder', 'cli.js');
+  const ebEnv = {
+    ...process.env,
+    CSC_IDENTITY_AUTO_DISCOVERY: 'false',
+    ELECTRON_MIRROR: process.env.ELECTRON_MIRROR,
+    ELECTRON_BUILDER_BINARIES_MIRROR: process.env.ELECTRON_BUILDER_BINARIES_MIRROR || 'https://npmmirror.com/mirrors/electron-builder-binaries/',
+  };
+  delete ebEnv.ELECTRON_RUN_AS_NODE;
+  const r = spawnSync(process.execPath, [ebCli, '--win', 'nsis', '--x64', '--publish', 'never', '--config', path.join(root, 'electron-builder.yml')], {
+    stdio: 'inherit',
+    cwd: root,
+    env: ebEnv,
+  });
+  if (r.status !== 0) {
+    throw new Error(`Windows 安装向导构建失败（electron-builder 返回码 ${r.status}）`);
+  }
+  setupExePath = path.join(out, `AIGCkiller-Setup-${pkg.version}.exe`);
+  if (!fs.existsSync(setupExePath)) {
+    throw new Error(`未找到构建生成的安装程序：${setupExePath}`);
+  }
+  // 校验安装程序内嵌元数据版权与名称，并确认未残留旧占位作者名
+  const exeBuf = fs.readFileSync(setupExePath);
+  if (exeBuf.includes(Buffer.from('AIGCkiller Desktop Contributors', 'utf16le')) || exeBuf.includes(Buffer.from('AIGCkiller Desktop Contributors', 'utf8'))) {
+    throw new Error('安装程序内嵌了旧 CompanyName');
+  }
+  console.log(`[package] Windows 安装向导：${path.relative(root, setupExePath)}（${(fs.statSync(setupExePath).size / 1024 / 1024).toFixed(1)} MB）`);
+}
+
+console.log('\n[package] 全部完成：' + built.map((b) => b.folder).join('、') + (darwinTargets.length ? '、' + darwinTargets.map((t) => `AIGCkiller-darwin-${t.arch}-v${pkg.version}.zip`).join('、') : '') + (setupExePath ? '、' + path.basename(setupExePath) : ''));
 
 // 生成 SHA256SUMS.txt 并对发布压缩包做 GPG 分离签名（.asc），随后自动验签自检
 const sr = spawnSync(py, [path.join(root, 'scripts', 'sign-release.py')], {

@@ -1,7 +1,7 @@
 {
   "name": "aigckiller-desktop",
   "productName": "AIGCkiller",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AIGCkiller 桌面版 —— 知网 / 维普 AIGC 检测标红段落改写与十保一收割工具",
   "main": "dist-electron/main.cjs",
   "author": "prototype-wwzh (https://github.com/prototype-wwzh)",
@@ -22,6 +22,7 @@
     "test:backend": "esbuild tests/e2e-entry.ts --bundle --platform=node --format=cjs --outfile=tests/.tmp/e2e.cjs --external:electron --log-level=warning && node tests/.tmp/e2e.cjs",
     "test:ui": "node tests/ui-run.mjs",
     "test:api": "node tests/api-mcp-test.mjs",
+    "test:installer": "node tests/installer-test.mjs",
     "icon": "python scripts/make-icon.py"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "electron": "45.8.3",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -42,6 +44,9 @@
     "vite": "^6.0.7"
   },
   "overrides": {
-    "glob": "^15.0.20"
+    "glob": "^15.0.20",
+    "tar": "^8.2.3",
+    "semver@>=7.0.0": "^7.8.6",
+    "minimatch@>=7.0.0": "^11.0.31"
   }
 }

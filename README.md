@@ -12,21 +12,24 @@
 
 **https://github.com/prototype-wwzh/aigckiller-desktop/releases/latest**
 
-| 你的电脑 | 下载哪个文件 | 解压后怎么打开 |
+| 你的电脑 | 下载哪个文件 | 怎么安装 / 打开与快捷方式 |
 | --- | --- | --- |
-| Windows 10 / 11（64 位） | `AIGCkiller-win32-x64-v1.0.0.zip` | 完整解压到英文路径（如 `D:\AIGCkiller\`），双击 `AIGCkiller.exe` |
-| 苹果 Mac（M1/M2/M3/M4 等 M 系列芯片） | `AIGCkiller-darwin-arm64-v1.0.0.zip` | 解压后右键 `Open-AIGCkiller-first-time.command` 选「打开」，或右键 `AIGCkiller.app` 选「打开」 |
-| 苹果 Mac（老款 Intel 芯片） | `AIGCkiller-darwin-x64-v1.0.0.zip` | 同上（在「苹果图标 → 关于本机 → 芯片」查看是不是 Intel） |
-| Linux（64 位桌面） | `AIGCkiller-linux-x64-v1.0.0.tar.gz` | 解压后进入 `AIGCkiller-linux-x64` 目录运行 `./AIGCkiller` |
+| **Windows 10 / 11（64 位）· 推荐安装版** | `AIGCkiller-Setup-1.0.1.exe` | **双击运行安装向导**（默认装到用户目录、不需要管理员权限，可自定义路径），**自动创建桌面「AIGCkiller」图标和开始菜单项**，装完双击桌面图标即可。首次若弹 SmartScreen 蓝色提示，核对哈希后点「更多信息 → 仍要运行」。卸载走系统「设置 → 应用」，会自动删掉桌面和开始菜单图标 |
+| Windows 10 / 11 · 免安装绿色版 | `AIGCkiller-win32-x64-v1.0.1.zip` | 完整解压到英文路径（如 `D:\AIGCkiller\`），双击 `AIGCkiller.exe`。**不会自动建桌面图标**，需要时右键 `AIGCkiller.exe` →「发送到」→「桌面快捷方式」 |
+| 苹果 Mac（M1/M2/M3/M4 等 M 系列芯片） | `AIGCkiller-darwin-arm64-v1.0.1.zip` | 解压后右键 `Open-AIGCkiller-first-time.command` 选「打开」，或右键 `AIGCkiller.app` 选「打开」。想常驻入口可把 `AIGCkiller.app` 拖进「应用程序（Applications）」文件夹（之后启动台和 Spotlight 搜索都能直接找到）或拖入底部程序坞（Dock） |
+| 苹果 Mac（老款 Intel 芯片） | `AIGCkiller-darwin-x64-v1.0.1.zip` | 同上（在「苹果图标 → 关于本机 → 芯片」查看是不是 Intel） |
+| Linux（64 位桌面） | `AIGCkiller-linux-x64-v1.0.1.tar.gz` | 解压后进入 `AIGCkiller-linux-x64` 目录运行 `./AIGCkiller`（不会自动写入系统应用菜单） |
+
+> **Windows 卸载是否会删我的论文？** 不会。安装版特意设置为卸载时**保留**你的任务与论文数据目录（在软件「设置 → 数据与关于」里能看到具体路径），防止卸载顺手删掉文档。确认不要那些文件时，自己手动删掉那个数据文件夹即可。桌面快捷方式和开始菜单项则由卸载程序自动清理。
 
 **运行前必须准备的两样东西（安装包内不含 Python 本体）**：
 
 1. **Python 3（3.10+）**：到 [python.org](https://www.python.org/downloads/) 安装，Windows 安装第一屏务必勾选 **Add python.exe to PATH**。装好后打开软件「设置 → 运行环境」，缺包时点「一键安装依赖」。macOS / Linux 因系统保护（PEP 668），建议先建虚拟环境（`python3 -m venv ~/aigckiller-venv`），在设置里手动指定该环境的 `bin/python` 再一键安装。
 2. **一个大模型接口（OpenAI 兼容）**：在「设置 → 模型服务」填入服务商的 Base URL、API Key 与模型名，点「测试连接」。接口费由模型服务商收取；也可以填本地网关（需本机运行网关软件）。「设置 → Agent 接入」平时保持默认关闭即可；只有你主动想让外部 AI 助手操作本软件时才打开，不用时随时关闭最安全。
 
-**安装包里已经为你放好的文件**（解压后根目录就能看到，纯文本可直接双击用记事本打开）：
-- `READ-ME-FIRST.txt`：中文大白话上手说明（含选包、装 Python、四步用法、密钥与 Agent 安全提醒）；
-- `AIGCkiller-LICENSE.txt`：完整中英双语许可证全文（注意：根目录另一个名为 `LICENSE` 的文件属于 Electron 运行时自身的 MIT 许可，二者都已保留、互不覆盖）；
+**安装包里已经为你放好的文件**（Windows 免安装版在解压后的根目录、Windows 安装版在安装完成后的程序目录里都能看到，纯文本可直接双击用记事本打开）：
+- `READ-ME-FIRST.txt`：中文大白话上手说明（含选包、安装/快捷方式与卸载、装 Python、四步用法、密钥与 Agent 安全提醒）；
+- `AIGCkiller-LICENSE.txt`：完整中英双语许可证全文（注意：免安装 zip 根目录的 `LICENSE` 与安装版目录里的 `LICENSE.electron.txt` 都属于 Electron 运行时自身的 MIT 许可，二者都已保留、互不覆盖）；
 - `LICENSE-SUMMARY-ZH.txt`：许可要点与免责声明中文通俗版；
 - `COPYRIGHT-AND-NOTICE.txt`：版权归属、Required Notice、官方渠道、反假冒与商标不关联声明；
 - `THIRD-PARTY-NOTICES.txt`：上游 MIT 及 Electron、React、marked、DOMPurify 等第三方许可证完整原文；
@@ -86,13 +89,15 @@
 
 | 平台 | 推荐产物 | 说明 |
 | --- | --- | --- |
-| Windows 10/11 x64 | `AIGCkiller-win32-x64/AIGCkiller.exe`（或 `AIGCkiller-win32-x64-v1.0.0.zip`） | 解压后双击 `AIGCkiller.exe`，免安装 |
-| macOS 11+（Intel） | `AIGCkiller-darwin-x64-v1.0.0.zip` | 解压得到 `AIGCkiller.app` |
-| macOS 11+（Apple 芯片） | `AIGCkiller-darwin-arm64-v1.0.0.zip` | 解压得到 `AIGCkiller.app` |
-| Linux x64 | `AIGCkiller-linux-x64-v1.0.0.tar.gz`（或目录 `AIGCkiller-linux-x64/`） | `tar -xzf` 解压后运行 `./AIGCkiller` |
+| Windows 10/11 x64（安装版，推荐） | `AIGCkiller-Setup-1.0.1.exe` | NSIS 安装向导，自动创建桌面快捷方式与开始菜单项并注册卸载程序；卸载不删用户数据 |
+| Windows 10/11 x64（免安装） | `AIGCkiller-win32-x64/AIGCkiller.exe`（或 `AIGCkiller-win32-x64-v1.0.1.zip`） | 解压后双击 `AIGCkiller.exe`；需桌面图标可右键 exe →「发送到 → 桌面快捷方式」 |
+| macOS 11+（Intel） | `AIGCkiller-darwin-x64-v1.0.1.zip` | 解压得到 `AIGCkiller.app`（可拖入「应用程序」文件夹或程序坞） |
+| macOS 11+（Apple 芯片） | `AIGCkiller-darwin-arm64-v1.0.1.zip` | 解压得到 `AIGCkiller.app`（可拖入「应用程序」文件夹或程序坞） |
+| Linux x64 | `AIGCkiller-linux-x64-v1.0.1.tar.gz`（或目录 `AIGCkiller-linux-x64/`） | `tar -xzf` 解压后运行 `./AIGCkiller` |
 
 各平台首次运行提示：
 
+- **Windows**：安装版（`Setup.exe`）安装后桌面与开始菜单都有图标；免安装版（zip）不会自动建图标，右键 `AIGCkiller.exe` →「发送到 → 桌面快捷方式」即可。安装器未购买付费代码签名证书，首次运行若出现 SmartScreen 蓝色提示，请先在 Release 页核对 SHA-256 或 GPG 签名确认是官方原版，再点「更多信息 → 仍要运行」。卸载在系统「设置 → 应用」操作，会清除快捷方式但保留你的论文任务数据文件夹。
 - **macOS**：安装包在 Windows 上交叉打包，未购买苹果 Developer ID 证书与公证（需 99 美元/年会员，本项目默认不使用付费方案）；内部主程序与各辅助程序的 ad-hoc 代码页签名已逐页校验完好（与官方运行时二进制字节完全一致）。首次打开任选一种免费方式去掉系统的下载隔离属性（`com.apple.quarantine`）即可，之后正常双击运行：
   1. 推荐：把 zip 解压到同一文件夹，找到随包附带的 **`Open-AIGCkiller-first-time.command`**，**右键它选「打开」**（它会自动去掉应用的隔离属性并启动应用）。
   2. 或手动：右键 `AIGCkiller.app` → 「打开」，或在终端执行 `xattr -dr com.apple.quarantine AIGCkiller.app`。
@@ -131,7 +136,7 @@ gpg --verify AIGCkiller-linux-x64-v1.0.0.tar.gz.asc AIGCkiller-linux-x64-v1.0.0.
 sha256sum -c SHA256SUMS.txt
 ```
 
-**打包者如何签名与自检**：运行 `npm run package` 打包全部平台时会自动调用 `scripts/sign-release.py` 生成签名、导出公钥并立即验签；也可单独执行：
+**打包者如何签名与自检**：运行 `npm run package` 打包全部平台（含 Windows `Setup.exe` 安装向导、Windows 免安装 zip、Linux tar.gz 与 macOS 两个 zip）时会自动调用 `scripts/sign-release.py`，为当前版本的这 5 个发布文件生成签名、导出公钥并立即验签；也可单独执行：
 
 ```bash
 python scripts/sign-release.py            # 生成/更新签名与清单并自动自检（找不到 gpg 时只生成 SHA256SUMS.txt）
@@ -269,7 +274,9 @@ API Key 只写入本机设置文件，界面以密码框保护，也不会发送
 │   └── styles/              设计令牌与浅色 / 深色主题样式
 ├── vendor/AIGCkiller/       上游仓库原样副本（规则文档、脚本、许可）
 ├── resources/               应用图标（png / ico / icns）
-├── scripts/                 构建、启动、打包（含 macOS / Linux 交叉打包脚本）、生成图标
+├── legal/                   随包分发的纯文本许可、版权、免责声明、验签说明与公开验签公钥
+├── electron-builder.yml     Windows NSIS 安装向导（Setup.exe）打包配置（自动桌面/开始菜单快捷方式与卸载）
+├── scripts/                 构建、启动、打包（含 macOS / Linux 交叉打包与许可文件注入）、生成图标
 ├── tests/                   合成夹具、Mock 模型服务、端到端与界面自动化脚本
 └── docs/screenshots/        README 截图
 ```
@@ -286,6 +293,10 @@ npm run test:backend
 # 2. 对外 HTTP API 与 MCP 接入测试（37 项）：全自动自包含，自己拉起 Mock、应用和 MCP 子进程，测完自动关闭清理
 npm run test:api
 
+# 3. Windows 安装向导实测（需先执行 npm run package:win 生成 Setup.exe）：
+#    真机静默安装 → 校验桌面与开始菜单快捷方式指向 → 安装目录许可文件检查 → 在已安装程序上跑 37 项 API/MCP → 卸载并验证清理
+npm run test:installer
+
 # 如需测试打包后的安装版 API/MCP（传安装版 exe 路径）：
 ACG_TEST_EXE="<解压目录>/AIGCkiller-win32-x64/AIGCkiller.exe" npm run test:api
 ```
@@ -293,6 +304,8 @@ ACG_TEST_EXE="<解压目录>/AIGCkiller-win32-x64/AIGCkiller.exe" npm run test:a
 若 `tests/fixtures/` 下缺少合成测试夹具，先执行一次 `python tests/make_fixtures.py` 生成。
 
 `test:backend` 覆盖：维普/知网 HTML 与 PDF 报告解析、单项与十保一改写、官方校验器拦截与自动修复、Word 写回（段落、`[n]` 上标、标黄、原生批注数量）、十保一收割（全黑统计、清除批注与标黄）、取消与断点续跑、重新解析清空旧输出，以及回归项（子进程输出与错误日志分行、任务删除路径安全与平台模式白名单、显式解释器优先、重试后完成段数统计、中途退出后重启恢复续跑、关闭退出前取消收尾与状态落盘）。
+
+`test:installer`（15 项）：在 Windows 上真实运行 `AIGCkiller-Setup-<版本>.exe` 静默安装（若检测到本机已有同名安装或桌面快捷方式会自动中止，绝不覆盖用户已有环境），核对桌面与开始菜单 `AIGCkiller.lnk` 的目标与图标、HKCU 卸载注册表项、安装目录里 Electron 自带许可与 7 个本软件许可文件无覆盖、应用版本号与 MCP 入口齐全；随后**在已安装的主程序上完整跑一遍 37 项 API/MCP 测试**，最后执行官方卸载并断言注册表项、桌面图标与开始菜单图标全部自动清除。所有测试数据目录均隔离在临时目录，不触碰你的日常任务数据。
 
 `test:api`（37 项）覆盖：默认关闭不监听、界面点击开关启动本地接口、无令牌/错令牌 401、伪造 Host 403（防 DNS 重绑定）、跨域预检拦截、非 JSON 请求 415、密钥脱敏、设置白名单与外部禁改 `apiEnabled`、令牌轮换后旧令牌失效且连接文件同步、HTTP 全流程改写与写回、界面 IPC 同步看到同一任务（单一执行体）、SSE 事件推送、未知工具 404、独立 MCP stdio 子进程握手与全流程、开关关闭/重开后的中文提示与免重启重连、stdout 零非协议行、官方 `@modelcontextprotocol/sdk` 客户端交叉验证握手与工具调用、测试后项目根 `package.json` 零依赖污染、退出后端口关闭且连接文件删除。（官方 SDK 仅首次测试时自动安装在 `tests/.tmp/mcp-sdk-isolated` 独立目录，带独立 `package.json` 与 `--prefix` 隔离，不写入项目依赖。）
 
@@ -312,11 +325,12 @@ npm run package          # 一次打包全部平台（也可用 package:win / pa
 
 | 产物 | 说明 |
 | --- | --- |
+| `release/AIGCkiller-Setup-<版本>.exe` | Windows NSIS 安装向导程序（由 `electron-builder.yml` 定义：安装时默认自动创建桌面与开始菜单快捷方式、写入 AppUserModelID `com.aigckiller.desktop`，并在系统应用列表注册卸载程序；卸载时默认保留用户数据目录） |
 | `release/AIGCkiller-win32-x64/` + `.zip` | Windows 免安装目录（Electron Packager） |
 | `release/AIGCkiller-linux-x64/` + `.tar.gz` | Linux 目录；压缩包由 `scripts/package-linux-tar.py` 写入 0755 / 4755 / 0644 权限位 |
-| `release/AIGCkiller-darwin-x64-v1.0.0.zip`、`...-darwin-arm64-...zip` | macOS 应用包；在非 macOS 主机上由 `scripts/package-macos.py` 直接对官方 darwin 运行时 zip 做改名、改写 Info.plist、替换图标、注入应用文件，完整保留符号链接与可执行权限（Windows 无符号链接权限也能打） |
+| `release/AIGCkiller-darwin-x64-v1.0.1.zip`、`...-darwin-arm64-v1.0.1.zip` | macOS 应用包；在非 macOS 主机上由 `scripts/package-macos.py` 直接对官方 darwin 运行时 zip 做改名、改写 Info.plist、替换图标、注入应用文件，完整保留符号链接与可执行权限（Windows 无符号链接权限也能打） |
 
-说明：本仓库的 macOS / Linux 产物是在 Windows 上交叉打包的，已通过 zip 结构、Info.plist、符号链接、权限位以及 Mach-O 二进制与官方运行时逐字节一致性和 ad-hoc 代码页签名校验（macOS zip 内另附带一键去隔离启动脚本 `Open-AIGCkiller-first-time.command`），但未在真实 macOS / Linux 设备上启动验证；macOS 包未做 Developer ID 付费签名与苹果公证。压缩包生成完毕后会自动调用 `scripts/sign-release.py` 生成 GPG 分离签名与 `SHA256SUMS.txt` 并完成自检（如需只打包不重签，可手动执行 `node scripts/package.mjs` 后再单独运行签名脚本）。
+说明：本仓库的 macOS / Linux 产物是在 Windows 上交叉打包的，已通过 zip 结构、Info.plist、符号链接、权限位以及 Mach-O 二进制与官方运行时逐字节一致性和 ad-hoc 代码页签名校验（macOS zip 内另附带一键去隔离启动脚本 `Open-AIGCkiller-first-time.command`），但未在真实 macOS / Linux 设备上启动验证；macOS 包未做 Developer ID 付费签名与苹果公证。压缩包生成完毕后会自动调用 `scripts/sign-release.py` 对当前版本的全部发布文件（Windows Setup 安装器与四个平台压缩包）生成 GPG 分离签名与 `SHA256SUMS.txt` 并完成自检（如需只打包不重签，可手动执行 `node scripts/package.mjs` 后再单独运行签名脚本）。
 
 ## 支持作者与官方身份说明
 

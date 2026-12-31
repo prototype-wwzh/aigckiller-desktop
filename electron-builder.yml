@@ -1,0 +1,71 @@
+# electron-builder 配置：用于构建 Windows 正式安装向导程序（NSIS，Setup.exe）
+# 说明：
+# - 仅负责 Windows NSIS 安装器；免安装 zip / Linux tar.gz / macOS zip 仍由 scripts/package.mjs 与 scripts/package-macos.py 生成。
+# - 保持 asar: false：运行期要通过子进程调用 vendor/AIGCkiller/scripts/*.py 并读取规则文档，不能打进 asar。
+# - perMachine: false：默认装到当前用户目录（无需管理员权限），同时允许用户在安装向导里修改安装路径。
+# - createDesktopShortcut: true / createStartMenuShortcut: true：默认自动创建桌面快捷方式与开始菜单项（并写入匹配的 AppUserModelID）。
+# - deleteAppDataOnUninstall: false：卸载软件时保留用户的论文、报告与任务数据目录，防止误删用户文档。
+appId: com.aigckiller.desktop
+productName: AIGCkiller
+copyright: Copyright (c) 2026 prototype-wwzh. All rights reserved.
+asar: false
+npmRebuild: false
+
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+
+directories:
+  output: release
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - vendor/**/*
+  - resources/**/*
+  - legal/**/*
+  - package.json
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - node_modules/marked/**/*
+  - node_modules/dompurify/**/*
+
+# 把许可、版权、第三方声明与用户必读放到安装目录根（紧挨 AIGCkiller.exe），绝不覆盖 Electron 自带 LICENSE
+extraFiles:
+  - from: LICENSE
+    to: AIGCkiller-LICENSE.txt
+  - from: legal/READ-ME-FIRST.txt
+    to: READ-ME-FIRST.txt
+  - from: legal/LICENSE-SUMMARY-ZH.txt
+    to: LICENSE-SUMMARY-ZH.txt
+  - from: legal/COPYRIGHT-AND-NOTICE.txt
+    to: COPYRIGHT-AND-NOTICE.txt
+  - from: legal/THIRD-PARTY-NOTICES.txt
+    to: THIRD-PARTY-NOTICES.txt
+  - from: legal/VERIFY-SIGNATURE.txt
+    to: VERIFY-SIGNATURE.txt
+  - from: legal/AIGCkiller-release-key.asc
+    to: AIGCkiller-release-key.asc
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.ico
+
+nsis:
+  artifactName: AIGCkiller-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AIGCkiller
+  uninstallDisplayName: AIGCkiller
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  deleteAppDataOnUninstall: false
+  runAfterFinish: false
+
+# 不启用自动更新发布通道；latest.yml 仅本地构建副产物，不上传到 GitHub Release
+publish: null

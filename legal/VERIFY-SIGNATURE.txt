@@ -5,6 +5,8 @@ AIGCkiller 官方安装包完整性核验说明（防篡改、防假冒）
 发布者 GPG 密钥指纹（Ed25519）：854E7D39207F8FC2CB0F4FC7B8DBC1BA91E4CFC3
 发布公钥文件：AIGCkiller-release-key.asc（包内附带，也可在 GitHub Release 资产或仓库 legal/ 目录下载）
 
+提示：下文命令里的文件名只是示例（写的是 1.0.0），实际操作时请把文件名换成你实际下载的那个版本号。Windows 安装向导程序 AIGCkiller-Setup-<版本号>.exe 同样配有同名 .asc 签名文件，可以用完全相同的方法验证。
+
 为什么要核验？
 第三方网站、群聊或网盘转发的压缩包可能被替换、植入木马或改壳。官方发布的每个压缩包都附带同名的 .asc 数字签名文件，并且官方 Release 页还提供统一的哈希清单 SHA256SUMS.txt 及其签名 SHA256SUMS.txt.asc。只要哈希值和签名对得上，就能证明你手里的包和官方上传时的字节完全相同。
 
@@ -36,7 +38,7 @@ AIGCkiller 官方安装包完整性核验说明（防篡改、防假冒）
 
 5. 也可以直接单独验证某一个压缩包的签名：
    gpg --verify AIGCkiller-linux-x64-v1.0.0.tar.gz.asc AIGCkiller-linux-x64-v1.0.0.tar.gz
-   （Windows / macOS 压缩包把文件名换成对应的 .zip 即可。）
+   （Windows / macOS 压缩包把文件名换成对应的 .zip 即可；Windows 安装向导程序则把文件名换成 AIGCkiller-Setup-<你的版本号>.exe 及其 .asc。）
 
 关于提示「WARNING: This key is not certified with a trusted signature!」的说明：
    这是 GnuPG 对个人自签发布密钥的正常提示（意思是你的电脑还没给其他用户为该密钥做过信任背书），只要第 2 步核对的指纹与官方发布页公布的指纹完全一致、且显示「Good signature」，签名在密码学上就是有效的。

@@ -66,18 +66,24 @@ for (let i = 0; i < 60; i++) {
 
 // ── 2. 启动桌面应用（默认开发版，或 ACG_TEST_EXE 指定的打包版） ──
 const customExe = process.env.ACG_TEST_EXE;
+if (customExe && !fs.existsSync(customExe)) {
+  console.error(`ACG_TEST_EXE 指定的可执行文件不存在：${customExe}`);
+  process.exit(1);
+}
 const electronBin = customExe || path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
 const appArgs = [...(customExe ? [] : ['.']), '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${CDP_PORT}`];
 const env = { ...process.env, ACG_USERDATA: UD };
 delete env.ELECTRON_RUN_AS_NODE;
 const appProc = spawn(electronBin, appArgs, { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
 let appStderr = '';
+let appSpawnError = '';
+appProc.on('error', (err) => { appSpawnError = err instanceof Error ? err.message : String(err); });
 appProc.stderr.on('data', (d) => (appStderr += d.toString()));
 
 let drv = null;
 const children = [];
 try {
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 80 && !appSpawnError; i++) {
     try {
       drv = await connect(CDP_PORT);
       break;
@@ -85,6 +91,7 @@ try {
       await sleep(250);
     }
   }
+  if (appSpawnError) throw new Error('桌面应用进程启动失败：' + appSpawnError);
   if (!drv) throw new Error('无法连接到桌面应用调试端口：' + appStderr.slice(-400));
   const ev = (expr) => drv.evaluate(expr);
 

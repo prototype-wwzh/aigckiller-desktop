@@ -21,6 +21,11 @@ import { listRules, readRule } from './rules';
 import { LocalApiServer } from './local-api';
 import { errorMessage } from './util';
 
+// Windows 应用用户模型 ID 与安装器快捷方式（electron-builder appId）保持一致，确保任务栏图标分组与快捷方式正确关联
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.aigckiller.desktop');
+}
+
 // 用户数据目录固定为 ASCII 路径，避免中文路径在 Python 子进程中出问题；ACG_USERDATA 仅用于隔离测试
 app.setPath('userData', process.env.ACG_USERDATA || path.join(app.getPath('appData'), 'AIGCkillerDesktop'));
 
