@@ -4,6 +4,8 @@
 
 > 本应用是上游项目的桌面封装：规则文档与四个 Python 脚本（解析、校验、写入、收割）原样内置于 `vendor/AIGCkiller/`，未改动上游逻辑（上游原件仍为 MIT License）。桌面版外壳与界面版权归 **prototype-wwzh** 所有，采用**专有免费许可**（个人与团体内部免费、禁售禁改，非 OSI 开源许可，详见下文「许可证与使用限制」）。改写质量取决于你自行配置的大语言模型接口。
 
+**官方渠道**：免费下载安装包请到 [GitHub Releases](https://github.com/prototype-wwzh/aigckiller-desktop/releases/latest)；作者本人爱发电主页：https://afdian.com/a/prototype-wwzh （纯自愿支持，与下载权限和软件功能完全无关）。
+
 ## 直接下载安装包（不懂代码也能用）
 
 前往官方 Releases 页面下载最新版压缩包（唯一官方地址，谨防第三方倒卖或改名冒充）：
@@ -316,6 +318,17 @@ npm run package          # 一次打包全部平台（也可用 package:win / pa
 
 说明：本仓库的 macOS / Linux 产物是在 Windows 上交叉打包的，已通过 zip 结构、Info.plist、符号链接、权限位以及 Mach-O 二进制与官方运行时逐字节一致性和 ad-hoc 代码页签名校验（macOS zip 内另附带一键去隔离启动脚本 `Open-AIGCkiller-first-time.command`），但未在真实 macOS / Linux 设备上启动验证；macOS 包未做 Developer ID 付费签名与苹果公证。压缩包生成完毕后会自动调用 `scripts/sign-release.py` 生成 GPG 分离签名与 `SHA256SUMS.txt` 并完成自检（如需只打包不重签，可手动执行 `node scripts/package.mjs` 后再单独运行签名脚本）。
 
+## 支持作者与官方身份说明
+
+作者本人的官方爱发电主页：**https://afdian.com/a/prototype-wwzh**
+
+- **完全自愿，不影响任何免费权利**：本软件对个人与团体内部使用免费。爱发电上的发电与赞助只是用户自愿表达对作者的支持，**不作为获取软件、下载安装包、解锁功能或接收后续版本的条件**。不赞助的用户与赞助的用户拥有完全相同的使用权利和全部功能。
+- **禁止第三方拿赞助名义卖软件**：任何个人或组织不得打着「替作者在爱发电代收」「赞助作者才能下载」的旗号出售或收费分享本软件——这类行为既未经授权，也直接违反本许可证第 4.2 条禁止变相收费的条款。正版安装包只在下方 GitHub Releases 免费提供。
+- **作者本人公开身份页（用于防冒名）**：作者公开的官方页面目前为 GitHub 仓库（https://github.com/prototype-wwzh/aigckiller-desktop ）与上述爱发电主页。其他声称「作者本人」「官方直营」并在闲鱼、淘宝、付费群、网盘群售卖本软件的账号，均非本软件授权销售渠道。
+- **联系分工**：商业授权、修改或收费分发的书面许可仍统一通过 GitHub Issues（https://github.com/prototype-wwzh/aigckiller-desktop/issues ）办理（须有明确文字授权）；爱发电主页用于了解作者、自愿支持与核对作者公开身份。
+
+---
+
 ## 许可证与使用限制（专有免费许可，非 OSI 开源协议）
 
 **一句话说明**：本软件桌面版自研代码采用 **AIGCkiller Desktop Free Use License 1.0**（完整中英双语法律文本见根目录 `LICENSE`，中文文本优先）。这是「源码可见的专有免费软件许可」，**不是 OSI 认定的开源（Open Source）许可证**：个人与团体内部免费使用，但**禁止销售、变相收费与修改软件**。
@@ -340,7 +353,7 @@ npm run package          # 一次打包全部平台（也可用 package:win / pa
 - **免责与责任限制**：软件按「现状」（AS IS）提供，不保证降低 AI 检测率或任何通过率，不保证改写完全符合原意。在法律允许的最大范围内，著作权人不承担论文被拒、学位/答辩受影响、账号封禁、数据丢失、接口扣费等直接或间接损害赔偿责任，累计赔偿责任上限为你向作者实际支付的软件许可费（免费获取即为人民币 0 元）。依法不得预先排除或限制的责任（如适用法律规定对故意或重大过失造成人身/财产损害不得免责的情形）不受此限。
 - **学术规范与商标边界**：使用者须自行遵守学校、期刊、用人单位与检测平台的学术诚信和工具使用规定。本软件与知网、维普、DeepSeek、OpenAI 等机构无任何官方隶属或合作背书关系。
 
-如需商业授权（例如获得书面的收费分发或二次开发许可），请通过官方仓库的 **Issues**（https://github.com/prototype-wwzh/aigckiller-desktop/issues ）与著作权人联系。未收到官方渠道明确文字授权即视为未授权。
+如需商业授权（例如获得书面的收费分发或二次开发许可），请通过官方仓库的 **Issues**（https://github.com/prototype-wwzh/aigckiller-desktop/issues ）与著作权人联系。未收到官方渠道明确文字授权即视为未授权。作者本人的爱发电公开主页（https://afdian.com/a/prototype-wwzh ）可用于核对作者身份与自愿支持作者，但商业授权条款仍以 GitHub Issues 明确写出的文字确认为准。
 
 > 历史许可说明：本仓库最早期的初始源码提交（`8d1c0afe`）曾短暂以 PolyForm Shield 1.0.0 发布；该历史提交快照按其当时公开文本处理。**自 v1.0.0 正式发行版与后续提交起，桌面版自研部分统一以当前 `LICENSE`（AIGCkiller Desktop Free Use License 1.0）为准**，官方 Releases 中的所有安装包均只附带并适用本专有免费许可。
 
